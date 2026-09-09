@@ -293,3 +293,8 @@
       31px;
   }
 }
+/* Compact credibility rail between major screens */
+@media (min-width: 901px) {
+  .trust-item { min-height: 112px; padding: 18px 30px; }
+  .trust-line { margin: 9px 0 7px; }
+}

@@ -42,6 +42,14 @@ export default function PageHero({ eyebrow, title, copy }) {
         </motion.div>
       </div>
 
+      <div className="page-hero-visual" aria-hidden="true">
+        <div className="page-hero-visual-image" />
+        <div className="page-hero-visual-label"><strong>न्याय</strong><span>INDIA · LEGAL COUNSEL</span></div>
+        <div className="page-hero-art" aria-hidden="true">
+          <div className="page-hero-seal">§<span>NEEM LEGAL</span></div>
+          <svg viewBox="0 0 180 130"><path d="M90 16v72M50 40h80M35 41 18 78h34L35 41zm110 0-17 37h34l-17-37zM50 78h-8M130 78h8M60 92h60"/></svg>
+        </div>
+      </div>
       <div className="page-hero-number">01</div>
     </section>
   );

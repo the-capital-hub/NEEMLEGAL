@@ -172,10 +172,7 @@ export default function HowWeWork() {
             BOTTOM LABEL
         ================================================= */}
 
-        <div className="process-footer-label">
-          <span />
-          <p>Our Legal Process</p>
-        </div>
+        
 
       </div>
     </section>

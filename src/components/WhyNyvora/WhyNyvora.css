@@ -1243,3 +1243,24 @@
   text-decoration:
     none;
 }
+/* =========================================================
+   HOMEPAGE — COMPACT WHY SECTION
+========================================================= */
+@media (min-width: 901px) {
+  .why { min-height: 100svh; padding: 72px 0; display: flex; align-items: center; }
+  .why-container { gap: 64px; }
+  .why-image { height: 560px; }
+  .why-content h2 { font-size: clamp(52px, 5vw, 76px); }
+  .why-description { margin-top: 17px; }
+  .why-list { margin-top: 20px; }
+  .why-item { padding: 12px 0; }
+  .why-item-content p { margin-top: 4px; line-height: 1.5; }
+}
+
+/* Premium viewport-fit refinement */
+.why { min-height: min(92svh, 820px); }
+.why-container { min-height: min(82svh, 730px); }
+.why-image-seal { position:absolute; right:24px; top:24px; width:72px; height:72px; border:1px solid rgba(213,183,106,.65); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#d5b76a; background:rgba(16,59,45,.58); backdrop-filter:blur(5px); text-align:center; }
+.why-image-seal span { font-family:Georgia,serif; font-size:25px; line-height:1; }
+.why-image-seal small { margin-top:4px; font-size:6px; letter-spacing:.16em; line-height:1.3; }
+@media (max-width: 900px){ .why { min-height:auto; } .why-container { min-height:auto; } .why-image-seal{width:60px;height:60px;right:16px;top:16px;} }

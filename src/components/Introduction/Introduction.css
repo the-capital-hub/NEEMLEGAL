@@ -972,3 +972,20 @@
 .intro a:visited {
   text-decoration: none;
 }
+/* =========================================================
+   HOMEPAGE — ONE SCREEN
+========================================================= */
+@media (min-width: 901px) {
+  .intro { min-height: calc(100svh - 112px); padding: 52px 0 48px; }
+  .intro-main { padding-top: 34px; gap: 60px; }
+  .intro-heading h2 { font-size: clamp(56px, 5.4vw, 82px); }
+  .intro-values { margin-top: 22px; }
+  .intro-value { min-height: 55px; }
+  .intro-visual { margin-top: 30px; }
+  .intro-image-wrap { height: 270px; }
+}
+
+/* Compact editorial layout */
+.intro { min-height: min(92svh, 820px); }
+.intro-container { min-height: min(86svh, 760px); }
+@media (max-width: 900px){ .intro { min-height:auto; } .intro-container { min-height:auto; } }

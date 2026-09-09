@@ -1186,3 +1186,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================================
+   HOMEPAGE — PROCESS FIT
+========================================================= */
+@media (min-width: 901px) {
+  .process { min-height: 100svh; padding: 62px 0 42px; display: flex; align-items: center; }
+  .process-head { margin-bottom: 28px; }
+  .process-heading-row h2 { font-size: clamp(48px, 5vw, 72px); }
+  .process-track { margin-top: 8px; }
+  .process-step { min-height: 145px; }
+}

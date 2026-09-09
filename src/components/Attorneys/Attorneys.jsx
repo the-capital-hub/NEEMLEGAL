@@ -15,6 +15,7 @@ const practiceAreas = [
   "Corporate & Commercial",
   "Legal Consultation",
 ];
+import image1 from '../../../public/image1.jpg'
 
 const values = [
   {
@@ -39,9 +40,9 @@ const values = [
   },
 ];
 
-export default function Attorneys() {
+export default function Attorneys({ compact = false }) {
   return (
-    <section className="attorneys">
+    <section className={`attorneys ${compact ? "attorneys--compact" : ""}`}>
 
       {/* =====================================================
           BACKGROUND
@@ -121,7 +122,7 @@ export default function Attorneys() {
           <div className="attorney-feature-image">
 
             <img
-              src="https://manoharanlaw.com/wp-content/uploads/2021/04/Lawyer-1.jpg"
+              src={image1}
               alt="Professional legal office" 
     
   
@@ -152,6 +153,20 @@ export default function Attorneys() {
               <span>01 / PROFILE</span>
             </div>
 
+            <div className="attorney-profile-art" aria-hidden="true">
+              <div className="attorney-art-ring attorney-art-ring--one" />
+              <div className="attorney-art-ring attorney-art-ring--two" />
+              <div className="attorney-art-scale">
+                <span className="scale-beam" />
+                <span className="scale-left" />
+                <span className="scale-right" />
+                <span className="scale-pan scale-pan--left" />
+                <span className="scale-pan scale-pan--right" />
+              </div>
+              <span className="attorney-art-mark">§</span>
+              <span className="attorney-art-word">न्याय</span>
+            </div>
+
             <h2>
               Adv. SHOBHA.H.K
             </h2>
@@ -175,6 +190,16 @@ export default function Attorneys() {
 
             </div>
 
+            <div className="attorney-meta-grid">
+              <div>
+                <small>FOCUS</small>
+                <strong>Advisory &amp; Documentation</strong>
+              </div>
+              <div>
+                <small>APPROACH</small>
+                <strong>Facts First</strong>
+              </div>
+            </div>
 
             <div className="attorney-profile-line" />
 
@@ -208,6 +233,8 @@ export default function Attorneys() {
         </motion.article>
 
 
+{!compact && (
+        <>
         {/* =====================================================
             PRACTICE AREAS
         ===================================================== */}
@@ -363,6 +390,9 @@ export default function Attorneys() {
 
         </section>
 
+
+        </>
+        )}
 
         {/* =====================================================
             FOOTER CTA

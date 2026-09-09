@@ -24,7 +24,7 @@ const areas = [
     "Family Law",
     "family",
     "Divorce, maintenance, custody and guardianship, domestic disputes, succession, inheritance, settlements and family notices.",
-    "https://fulcrumfl.com.au/family-law.jpg",
+    "https://images.pexels.com/photos/7876086/pexels-photo-7876086.jpeg",
   ],
 
   [
@@ -102,9 +102,9 @@ const areas = [
 
 export { areas };
 
-export default function PracticeAreas() {
+export default function PracticeAreas({ compact = false }) {
   return (
-    <section className="practice">
+    <section className={`practice ${compact ? "practice--compact" : ""}`}>
 
       {/* =====================================================
           BACKGROUND DETAIL
@@ -198,7 +198,7 @@ export default function PracticeAreas() {
 
         <div className="practice-list">
 
-          {areas.map((area, index) => {
+          {(compact ? areas.slice(0, 4) : areas).map((area, index) => {
 
             const [
               number,
@@ -321,7 +321,7 @@ export default function PracticeAreas() {
         <div className="practice-footer">
 
           <span>
-            12 areas of practice · One professional approach.
+            {compact ? "Featured services · One professional approach." : "12 areas of practice · One professional approach."}
           </span>
 
           <Link to="/practice-areas">

@@ -1395,3 +1395,23 @@
       24px;
   }
 }
+/* =========================================================
+   HOMEPAGE VIEWPORT COMPOSITION
+   Keep the hero as one complete desktop screen.
+========================================================= */
+@media (min-width: 901px) {
+  .hero { min-height: 100svh; height: 100svh; padding-top: 78px; }
+  .hero-main { min-height: calc(100svh - 78px); height: calc(100svh - 78px); }
+  .hero-content { padding: 10px 0 18px; }
+  .hero h1 { margin: 18px 0 22px; font-size: clamp(66px, 6.7vw, 104px); }
+  .hero-description { max-width: 500px; font-size: 12px; line-height: 1.72; }
+  .hero-actions { margin-top: 25px; }
+  .hero-meta { margin-top: 27px; }
+  .hero-image { height: min(72vh, 650px); }
+}
+
+/* One-screen hero refinement */
+.hero { min-height: 100svh; }
+.hero-main { min-height: calc(100svh - 82px); }
+.hero-image img { object-position: 50% 42%; }
+@media (max-height: 800px) and (min-width: 901px){ .hero h1 { font-size:clamp(58px,6.5vw,92px); margin:18px 0 22px; } .hero-description{line-height:1.65;} .hero-actions{margin-top:24px;} .hero-content{padding:10px 0 20px;} }

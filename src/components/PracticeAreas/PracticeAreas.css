@@ -898,7 +898,7 @@
       98px;
   }
 
-  .practice-header {
+  .practice.practice--compact .practice-header {
     grid-template-columns:
       minmax(0, 1fr)
       minmax(270px, 0.72fr);
@@ -908,7 +908,7 @@
     margin-bottom: 48px;
   }
 
-  .practice-heading h2 {
+  .practice.practice--compact .practice-heading h2 {
     font-size:
       clamp(
         53px,
@@ -917,7 +917,7 @@
       );
   }
 
-  .practice-card {
+  .practice.practice--compact .practice-card {
     grid-template-columns:
       54px
       minmax(0, 1fr)
@@ -928,7 +928,7 @@
     min-height: 154px;
   }
 
-  .practice-image {
+  .practice.practice--compact .practice-image {
     height: 124px;
   }
 }
@@ -995,7 +995,7 @@
 
   /* HEADER */
 
-  .practice-header {
+  .practice.practice--compact .practice-header {
     grid-template-columns: 1fr;
 
     gap: 27px;
@@ -1007,7 +1007,7 @@
     margin-bottom: 17px;
   }
 
-  .practice-heading h2 {
+  .practice.practice--compact .practice-heading h2 {
     font-size:
       clamp(
         48px,
@@ -1037,7 +1037,7 @@
 
   /* CARD */
 
-  .practice-card {
+  .practice.practice--compact .practice-card {
     min-height: 0;
 
     grid-template-columns:
@@ -1069,7 +1069,7 @@
       space-between;
   }
 
-  .practice-info h3 {
+  .practice.practice--compact .practice-info h3 {
     font-size:
       clamp(
         25px,
@@ -1086,7 +1086,7 @@
       block;
   }
 
-  .practice-info p {
+  .practice.practice--compact .practice-info p {
     max-width:
       470px;
 
@@ -1109,7 +1109,7 @@
 
   /* IMAGE */
 
-  .practice-image {
+  .practice.practice--compact .practice-image {
     display:
       block;
 
@@ -1159,7 +1159,7 @@
 
   /* FOOTER */
 
-  .practice-footer {
+  .practice.practice--compact .practice-footer {
     flex-direction:
       column;
 
@@ -1197,7 +1197,7 @@
       none;
   }
 
-  .practice-heading h2 {
+  .practice.practice--compact .practice-heading h2 {
     font-size:
       46px;
   }
@@ -1212,7 +1212,7 @@
       10px;
   }
 
-  .practice-card {
+  .practice.practice--compact .practice-card {
     grid-template-columns:
       29px
       minmax(0, 1fr);
@@ -1237,12 +1237,12 @@
       9px;
   }
 
-  .practice-info h3 {
+  .practice.practice--compact .practice-info h3 {
     font-size:
       25px;
   }
 
-  .practice-info p {
+  .practice.practice--compact .practice-info p {
     font-size:
       8px;
 
@@ -1250,7 +1250,7 @@
       1.6;
   }
 
-  .practice-image {
+  .practice.practice--compact .practice-image {
     height:
       94px;
   }
@@ -1268,17 +1268,17 @@
 
 @media (max-width: 360px) {
 
-  .practice-heading h2 {
+  .practice.practice--compact .practice-heading h2 {
     font-size:
       42px;
   }
 
-  .practice-info h3 {
+  .practice.practice--compact .practice-info h3 {
     font-size:
       23px;
   }
 
-  .practice-image {
+  .practice.practice--compact .practice-image {
     height:
       87px;
   }
@@ -1317,4 +1317,20 @@
 .practice a:visited {
   text-decoration:
     none;
+}
+/* =========================================================
+   HOMEPAGE COMPACT PRACTICE PREVIEW
+========================================================= */
+@media (min-width: 901px) {
+  .practice.practice--compact { min-height: calc(100svh - 0px); padding: 68px 0 48px; }
+  .practice.practice--compact .practice-header { margin-bottom: 28px; }
+  .practice.practice--compact .practice-heading h2 { font-size: clamp(50px, 5vw, 72px); }
+  .practice.practice--compact .practice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+  .practice.practice--compact .practice-list .practice-item { margin: 0; }
+  .practice.practice--compact .practice-list .practice-item:nth-child(n+5) { display: none; }
+  .practice.practice--compact .practice-card { min-height: 158px; padding: 18px 20px; grid-template-columns: 42px minmax(0, 1fr) 150px; gap: 16px; }
+  .practice.practice--compact .practice-info p { max-width: 520px; margin-top: 7px; font-size: 10px; line-height: 1.45; }
+  .practice.practice--compact .practice-info h3 { font-size: 25px; }
+  .practice.practice--compact .practice-image { height: 122px; }
+  .practice.practice--compact .practice-footer { margin-top: 22px; }
 }

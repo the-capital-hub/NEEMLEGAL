@@ -23,7 +23,7 @@ const points = [
     "Client information and documents are handled with professional confidentiality, subject to applicable law and professional obligations.",
   ],
 ];
-export default function WhyNyvora() {
+export default function WhyNeemLegal() {
   return (
     <section className="why">
       <div className="why-bg-detail">
@@ -41,10 +41,10 @@ export default function WhyNyvora() {
         >
           <div className="why-image">
             <img
-              src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=88"
+              src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1400&q=88"
               alt="Legal documents and law books"
             />
-            <div className="why-image-overlay" />
+            <div className="why-image-overlay" /><div className="why-image-seal"><span>§</span><small>NEEM<br/>LEGAL</small></div>
             <div className="why-image-top">
               <span>NEEM LEGAL</span>
               <span>BENGALURU</span>
