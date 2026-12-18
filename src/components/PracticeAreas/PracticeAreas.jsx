@@ -3,58 +3,91 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Gavel,
+  ShieldCheck,
   House,
-  UsersRound,
+  FileSearch,
+  ClipboardCheck,
   FilePenLine,
-  Scale,
-  Building2,
+  Mail,
+  UsersRound,
+  Landmark,
+  BriefcaseBusiness,
   ArrowRight,
+  ClipboardCheck as ConsultationIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./PracticeAreas.css";
 
 const practiceAreas = [
   {
-    id: "civil-criminal",
+    id: "civil-law",
     icon: Gavel,
-    title: "Civil & Criminal Law",
+    title: "Civil Law & Litigation",
     description:
-      "Civil and Criminal Litigation.",
+      "Property disputes, recovery matters, injunctions, declaration suits, specific performance, partition, separate possession, possession disputes and contractual disputes.",
   },
   {
-    id: "property",
+    id: "criminal-law",
+    icon: ShieldCheck,
+    title: "Criminal Law",
+    description:
+      "Criminal complaints, bail matters, anticipatory bail, regular bail, criminal proceedings, criminal defence assistance, legal notices, responses and litigation support.",
+  },
+  {
+    id: "property-real-estate",
     icon: House,
-    title: "Property Law",
+    title: "Property & Real Estate Law",
     description:
-      "Property Disputes, Sale Deed, Gift Deed and Partition Deeds.",
+      "Residential and commercial property matters, property disputes, sale and purchase documentation, partition, possession matters, development documents and joint development agreements.",
   },
   {
-    id: "family",
-    icon: UsersRound,
-    title: "Family & Matrimonial Law",
+    id: "title-verification",
+    icon: FileSearch,
+    title: "Property Title Verification",
     description:
-      "Family Disputes, Divorce and Family Counselling.",
+      "Current and previous sale deeds, parent documents, gift deeds, partition deeds, release deeds, wills, Khata, mutation records, RTC, Encumbrance Certificates, conversion orders, approved layouts and supporting property records.",
   },
   {
-    id: "documentation",
+    id: "legal-scrutiny",
+    icon: ClipboardCheck,
+    title: "Legal Scrutiny & Due Diligence",
+    description:
+      "Collection and examination of documents, title continuity, ownership checks, encumbrance review, revenue and municipal records, identification of document gaps and preparation of legal observations or opinions.",
+  },
+  {
+    id: "legal-drafting",
     icon: FilePenLine,
-    title: "Legal Documentation",
+    title: "Legal Document Drafting",
     description:
-      "Drafting, Vetting of Legal Documents, General Power of Attorney (GPA) and Trust Deeds.",
+      "Sale deeds, agreements to sell, gift deeds, partition deeds, release deeds, settlement deeds, rectification deeds, MoUs, Power of Attorney, lease and rent agreements, affidavits and representations.",
   },
   {
-    id: "legal-opinions",
-    icon: Scale,
-    title: "Legal Opinions & Consumer Law",
+    id: "legal-notices",
+    icon: Mail,
+    title: "Legal Notices & Replies",
     description:
-      "Property Document Verification, Legal Opinions, Consumer Disputes and Consumer Protection Cases.",
+      "Notices concerning property disputes, recovery of money, breach of contract, non-payment of dues, tenancy disputes, possession disputes, sale agreements, family disputes and consumer grievances.",
   },
   {
-    id: "corporate-adr",
-    icon: Building2,
-    title: "Corporate & ADR Services",
+    id: "family-law",
+    icon: UsersRound,
+    title: "Family Law Matters",
     description:
-      "Corporate Agreements, Incorporation of Companies and Other Legal Entities, Mediation and Conciliation.",
+      "Divorce related matters, maintenance proceedings, custody and guardianship, domestic disputes, partition among family members, succession, inheritance, family settlements and related legal notices.",
+  },
+  {
+    id: "high-court",
+    icon: Landmark,
+    title: "High Court Matters",
+    description:
+      "Legal consultation, drafting and preparation of legal documents, writ related matters, civil and criminal proceedings, appeals, revisions, legal research and litigation support.",
+  },
+  {
+    id: "corporate-commercial",
+    icon: BriefcaseBusiness,
+    title: "Corporate & Commercial Law",
+    description:
+      "Agreement drafting and review, contract review, vendor and service agreements, employment documentation, NDAs, MoUs, partnership documents, commercial disputes and contractual risk identification.",
   },
 ];
 
@@ -65,7 +98,7 @@ const PracticeAreas = () => {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: reduceMotion ? 0 : 0.1,
+        staggerChildren: reduceMotion ? 0 : 0.07,
       },
     },
   };
@@ -73,13 +106,13 @@ const PracticeAreas = () => {
   const cardVariants = {
     hidden: {
       opacity: 0,
-      y: reduceMotion ? 0 : 24,
+      y: reduceMotion ? 0 : 20,
     },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.55,
+        duration: reduceMotion ? 0 : 0.45,
         ease: "easeOut",
       },
     },
@@ -87,17 +120,25 @@ const PracticeAreas = () => {
 
   return (
     <section className="practice-section" id="practice-areas">
-      <div className="practice-overlay" />
+      <div className="practice-overlay" aria-hidden="true" />
 
       <div className="practice-container">
-        {/* Section Heading */}
-        <motion.div
+
+        {/* HEADER */}
+
+        <motion.header
           className="practice-header"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.6 }}
         >
+          <div className="practice-brand">
+            <span />
+            <strong>⚖ NEEM LEGAL</strong>
+            <span />
+          </div>
+
           <div className="practice-eyebrow">
             <span />
             <p>AREAS OF PRACTICE & LEGAL SERVICES</p>
@@ -110,24 +151,26 @@ const PracticeAreas = () => {
             <em>Under One Roof</em>
           </h2>
 
-          <p className="practice-intro">
-            A wide range of legal services for individuals, families,
-            businesses and organisations, backed by{" "}
-            <strong>25 years</strong> of professional experience.
-          </p>
-
           <div className="practice-heading-divider">
             <span />
           </div>
-        </motion.div>
 
-        {/* Practice Area Cards */}
+          <p className="practice-intro">
+            Professional legal assistance across civil, criminal,
+            property, family, documentation and commercial matters,
+            with a focus on careful document examination and
+            practical legal guidance.
+          </p>
+        </motion.header>
+
+        {/* SERVICE CARDS */}
+
         <motion.div
           className="practice-grid"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.05 }}
         >
           {practiceAreas.map((area) => {
             const Icon = area.icon;
@@ -138,47 +181,86 @@ const PracticeAreas = () => {
                 key={area.id}
                 variants={cardVariants}
               >
-                <div className="practice-icon-box">
-                  <Icon size={43} strokeWidth={1.65} />
-                </div>
+                <div className="practice-card-top">
+                  <div
+                    className="practice-icon-box"
+                    aria-hidden="true"
+                  >
+                    <Icon size={31} strokeWidth={1.7} />
+                  </div>
 
-                <div className="practice-card-divider" />
-
-                <div className="practice-card-content">
                   <h3>{area.title}</h3>
-                  <span className="practice-card-accent" />
-                  <p>{area.description}</p>
                 </div>
+
+                <span
+                  className="practice-card-accent"
+                  aria-hidden="true"
+                />
+
+                <p className="practice-description">
+                  {area.description}
+                </p>
 
                 <Link
                   to={`/practice-areas#${area.id}`}
-                  className="practice-card-arrow"
+                  className="practice-card-link"
                   aria-label={`Explore ${area.title}`}
                 >
-                  <ArrowRight size={19} strokeWidth={1.8} />
+                  Explore Service
+                  <ArrowRight size={17} />
                 </Link>
+
+                <span
+                  className="practice-card-corner"
+                  aria-hidden="true"
+                />
               </motion.article>
             );
           })}
         </motion.div>
 
-        {/* Explore All Button */}
+        {/* CONSULTATION NOTE */}
+
+        <motion.div
+          className="practice-consultation-note"
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <ConsultationIcon
+            size={34}
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
+
+          <p>
+            <strong>Legal Consultation:</strong>{" "}
+            Initial discussion, relevant document review,
+            legal analysis and guidance on available legal
+            options and procedural considerations.
+          </p>
+        </motion.div>
+
+        {/* FOOTER CTA */}
+
         <motion.div
           className="practice-footer"
           initial={reduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <span className="practice-footer-line" />
 
           <Link to="/practice-areas" className="practice-cta">
-            <span>Explore All Legal Services</span>
+            Explore All Legal Services
             <ArrowRight size={20} />
           </Link>
 
           <span className="practice-footer-line" />
         </motion.div>
+
       </div>
     </section>
   );

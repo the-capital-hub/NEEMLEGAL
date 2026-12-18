@@ -12,15 +12,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: 100vh;
-  height: 100vh;
-  padding: 35px 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  overflow: hidden;
+  padding: 28px 0 35px;
   background-color: var(--practice-ivory);
   background-image: url("/about-bg.png");
   background-position: center;
@@ -28,23 +20,19 @@
   background-repeat: no-repeat;
 }
 
-/* Background Overlay */
-
 .practice-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(248, 245, 237, 0.30);
+  background: rgba(248, 245, 237, 0.64);
   pointer-events: none;
 }
-
-/* Main Container */
 
 .practice-container {
   position: relative;
   z-index: 1;
-  width: min(1440px, calc(100% - 70px));
-  margin: auto;
+  width: min(1500px, calc(100% - 70px));
+  margin: 0 auto;
 }
 
 /* =========================================
@@ -53,39 +41,62 @@
 
 .practice-header {
   text-align: center;
-  margin-bottom: 29px;
+  margin-bottom: 27px;
+}
+
+.practice-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  color: var(--practice-green);
+}
+
+.practice-brand span {
+  width: 52px;
+  height: 1.5px;
+  background: var(--practice-gold);
+}
+
+.practice-brand strong {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .practice-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  margin-bottom: 17px;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .practice-eyebrow span {
-  width: 58px;
-  height: 2px;
+  width: 48px;
+  height: 1.5px;
   background: var(--practice-gold);
+  flex-shrink: 0;
 }
 
 .practice-eyebrow p {
   margin: 0;
   color: var(--practice-primary);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
 }
 
 .practice-heading {
-  margin: 0 0 15px;
+  margin: 0;
   color: var(--practice-green);
   font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: clamp(38px, 4.2vw, 58px);
+  font-size: clamp(36px, 3.7vw, 52px);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -1px;
+  line-height: 1.13;
+  letter-spacing: -0.8px;
 }
 
 .practice-heading em {
@@ -94,89 +105,94 @@
   font-style: italic;
 }
 
-.practice-intro {
-  max-width: 850px;
-  margin: 0 auto;
-  color: #41443f;
-  font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.practice-intro strong {
-  color: var(--practice-primary);
-  font-weight: 750;
-}
-
 .practice-heading-divider {
-  width: 110px;
+  width: 78px;
   height: 2px;
-  margin: 20px auto 0;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--practice-gold),
-    transparent
-  );
+  margin: 14px auto 12px;
+  background: var(--practice-gold);
+  position: relative;
 }
 
 .practice-heading-divider span {
-  display: block;
-  width: 45px;
-  height: 2px;
-  margin: auto;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  top: 50%;
   background: var(--practice-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.practice-intro {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #41443f;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 /* =========================================
-   PRACTICE GRID
+   SERVICE GRID
 ========================================= */
 
 .practice-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 17px 15px;
+  align-items: stretch;
 }
 
-/* Individual Card */
+/* =========================================
+   SERVICE CARD
+========================================= */
 
 .practice-card {
   position: relative;
+  isolation: isolate;
   min-width: 0;
-  min-height: 172px;
+  min-height: 245px;
+  padding: 18px 17px 16px;
 
-  display: grid;
-  grid-template-columns: 100px 1px minmax(0, 1fr) 38px;
-  align-items: center;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 
-  padding: 19px 18px;
-
-  background: rgba(255, 255, 255, 0.70);
-  border: 1px solid var(--practice-gold);
-  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(198, 161, 91, 0.56);
+  border-radius: 17px;
+  overflow: hidden;
 
   box-shadow:
-    0 8px 22px rgba(56, 43, 20, 0.07),
-    inset 0 0 0 1px rgba(198, 161, 91, 0.08);
+    0 5px 15px rgba(56, 43, 20, 0.055),
+    0 2px 5px rgba(56, 43, 20, 0.035);
 
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .practice-card:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 15px 30px rgba(56, 43, 20, 0.12);
+  background: rgba(255, 255, 255, 0.97);
+  border-color: var(--practice-gold);
+  box-shadow: 0 12px 25px rgba(56, 43, 20, 0.12);
 }
 
-/* Icon Box */
+.practice-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 53px;
+}
 
 .practice-icon-box {
-  width: 96px;
-  height: 96px;
+  width: 55px;
+  height: 55px;
+  flex: 0 0 55px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -184,98 +200,148 @@
   color: #f2d99c;
   background: linear-gradient(
     145deg,
-    #10392d,
-    #071f19
-  );
-
-  border-radius: 24px;
-  box-shadow: 0 5px 14px rgba(7, 31, 25, 0.12);
-
-  transition:
-    transform 0.35s ease,
-    background 0.35s ease;
-}
-
-.practice-card:hover .practice-icon-box {
-  transform: scale(1.045);
-  background: linear-gradient(
-    145deg,
     #174b3a,
     #071f19
   );
+
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(7, 31, 25, 0.12);
+
+  transition: transform 0.3s ease;
 }
 
-/* Vertical Divider */
-
-.practice-card-divider {
-  width: 1px;
-  height: 105px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--practice-gold),
-    transparent
-  );
+.practice-card:hover .practice-icon-box {
+  transform: scale(1.05);
 }
 
-/* Card Content */
-
-.practice-card-content {
+.practice-card-top h3 {
   min-width: 0;
-}
-
-.practice-card-content h3 {
   margin: 0;
-  color: var(--practice-primary);
+  color: var(--practice-green);
   font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: clamp(17px, 1.45vw, 21px);
+  font-size: clamp(15px, 1.1vw, 18px);
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .practice-card-accent {
   display: block;
-  width: 52px;
+  width: 36px;
   height: 2px;
-  margin: 10px 0 9px;
+  flex-shrink: 0;
+  margin: 10px 0 12px;
   background: var(--practice-gold);
 }
 
-.practice-card-content p {
-  margin: 0;
-  color: #41443f;
+.practice-description {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 16px;
+  color: #353832;
   font-family: var(--font-body, "Inter", sans-serif);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
-/* Card Arrow */
+/* =========================================
+   EXPLORE SERVICE LINK
+========================================= */
 
-.practice-card-arrow {
-  width: 37px;
-  height: 37px;
-  flex-shrink: 0;
+.practice-card-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  padding-top: 7px;
+
+  color: var(--practice-green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.practice-card-link svg {
+  color: var(--practice-gold);
+  transition: transform 0.25s ease;
+}
+
+.practice-card-link:hover {
+  color: #a47c35;
+}
+
+.practice-card-link:hover svg {
+  transform: translateX(5px);
+}
+
+.practice-card-link:focus-visible {
+  outline: 2px solid var(--practice-primary);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Decorative Gold Corner */
+
+.practice-card-corner {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    var(--practice-gold) 49%,
+    #174b3a 100%
+  );
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+/* =========================================
+   CONSULTATION NOTE
+========================================= */
+
+.practice-consultation-note {
+  width: min(920px, 100%);
+  min-height: 72px;
+  margin: 25px auto 0;
+  padding: 14px 24px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 18px;
 
-  color: #b58a3c;
-  border: 1.5px solid var(--practice-gold);
-  border-radius: 50%;
-  text-decoration: none;
-
-  transition:
-    color 0.3s ease,
-    background 0.3s ease,
-    transform 0.3s ease;
+  color: var(--practice-primary);
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid var(--practice-gold);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(56, 43, 20, 0.05);
 }
 
-.practice-card-arrow:hover {
-  color: #fff;
-  background: var(--practice-primary);
-  border-color: var(--practice-primary);
-  transform: translateX(3px);
+.practice-consultation-note svg {
+  flex-shrink: 0;
+  color: #a77b2c;
+}
+
+.practice-consultation-note p {
+  margin: 0;
+  color: #30352f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.practice-consultation-note strong {
+  color: var(--practice-green);
+  font-weight: 750;
 }
 
 /* =========================================
@@ -287,12 +353,12 @@
   align-items: center;
   justify-content: center;
   gap: 28px;
-  margin-top: 32px;
+  margin-top: 25px;
 }
 
 .practice-footer-line {
   flex: 1;
-  max-width: 330px;
+  max-width: 300px;
   height: 1.5px;
   background: linear-gradient(
     to right,
@@ -310,26 +376,25 @@
 }
 
 .practice-cta {
-  min-height: 62px;
-  padding: 0 31px;
+  min-height: 54px;
+  padding: 0 28px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 17px;
+  gap: 13px;
 
   color: #fff;
   background: var(--practice-green);
-  border: 2px solid var(--practice-gold);
-  border-radius: 14px;
+  border: 1.5px solid var(--practice-gold);
+  border-radius: 40px;
 
-  font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: 18px;
-  font-weight: 600;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
 
-  box-shadow: 0 8px 20px rgba(7, 31, 25, 0.13);
+  box-shadow: 0 6px 16px rgba(7, 31, 25, 0.12);
 
   transition:
     color 0.3s ease,
@@ -342,7 +407,7 @@
   color: var(--practice-green);
   background: var(--practice-gold);
   transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(7, 31, 25, 0.17);
+  box-shadow: 0 10px 20px rgba(7, 31, 25, 0.16);
 }
 
 .practice-cta svg {
@@ -353,7 +418,6 @@
   transform: translateX(5px);
 }
 
-.practice-card-arrow:focus-visible,
 .practice-cta:focus-visible {
   outline: 3px solid var(--practice-primary);
   outline-offset: 4px;
@@ -363,39 +427,22 @@
    LAPTOP
 ========================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1250px) {
   .practice-container {
     width: calc(100% - 48px);
   }
 
+  .practice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
   .practice-card {
-    grid-template-columns: 76px 1px minmax(0, 1fr) 32px;
-    gap: 12px;
-    padding: 15px;
-    min-height: 158px;
+    min-height: 230px;
   }
 
-  .practice-icon-box {
-    width: 74px;
-    height: 74px;
-    border-radius: 19px;
-  }
-
-  .practice-icon-box svg {
-    width: 35px;
-  }
-
-  .practice-card-arrow {
-    width: 32px;
-    height: 32px;
-  }
-
-  .practice-card-content h3 {
+  .practice-card-top h3 {
     font-size: 18px;
-  }
-
-  .practice-card-content p {
-    font-size: 12px;
   }
 }
 
@@ -405,13 +452,11 @@
 
 @media (max-width: 900px) {
   .practice-section {
-    height: auto;
-    min-height: 100vh;
-    padding: 70px 0;
+    padding: 45px 0;
   }
 
   .practice-container {
-    width: min(760px, calc(100% - 40px));
+    width: calc(100% - 40px);
   }
 
   .practice-grid {
@@ -420,11 +465,19 @@
   }
 
   .practice-card {
-    min-height: 165px;
+    min-height: 220px;
+  }
+
+  .practice-card-top h3 {
+    font-size: 18px;
   }
 
   .practice-heading {
-    font-size: 45px;
+    font-size: 42px;
+  }
+
+  .practice-consultation-note {
+    margin-top: 22px;
   }
 }
 
@@ -434,42 +487,52 @@
 
 @media (max-width: 600px) {
   .practice-section {
-    padding: 55px 0;
-    height: auto;
-    min-height: 100vh;
+    padding: 35px 0;
   }
 
   .practice-container {
-    width: calc(100% - 30px);
+    width: calc(100% - 28px);
   }
 
   .practice-header {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
+  }
+
+  .practice-brand {
+    margin-bottom: 20px;
+  }
+
+  .practice-brand strong {
+    font-size: 21px;
+  }
+
+  .practice-brand span {
+    width: 28px;
   }
 
   .practice-eyebrow {
-    gap: 10px;
-    margin-bottom: 17px;
+    gap: 8px;
   }
 
   .practice-eyebrow span {
-    width: 25px;
+    width: 20px;
   }
 
   .practice-eyebrow p {
-    font-size: 11px;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    letter-spacing: 1px;
   }
 
   .practice-heading {
-    font-size: clamp(31px, 8vw, 39px);
+    font-size: clamp(30px, 8vw, 38px);
     line-height: 1.18;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.4px;
   }
 
   .practice-intro {
     font-size: 14px;
     line-height: 1.65;
+    padding: 0 5px;
   }
 
   .practice-grid {
@@ -478,75 +541,115 @@
   }
 
   .practice-card {
-    min-height: 140px;
-    grid-template-columns: 70px 1px minmax(0, 1fr) 31px;
-    gap: 11px;
-    padding: 13px;
-    border-radius: 17px;
+    min-height: 0;
+    padding: 17px 16px;
+    border-radius: 15px;
+  }
+
+  .practice-card-top {
+    gap: 13px;
   }
 
   .practice-icon-box {
-    width: 68px;
-    height: 68px;
-    border-radius: 17px;
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
   }
 
-  .practice-icon-box svg {
-    width: 31px;
+  .practice-card-top h3 {
+    font-size: 18px;
   }
 
-  .practice-card-divider {
-    height: 85px;
+  .practice-description {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 13px;
   }
 
-  .practice-card-content h3 {
-    font-size: 17px;
+  .practice-card-link {
+    font-size: 13px;
   }
 
-  .practice-card-content p {
-    font-size: 12px;
-    line-height: 1.5;
+  .practice-consultation-note {
+    align-items: flex-start;
+    padding: 15px;
+    gap: 12px;
   }
 
-  .practice-card-accent {
-    margin: 6px 0;
-    width: 40px;
+  .practice-consultation-note svg {
+    width: 27px;
+    height: 27px;
   }
 
-  .practice-card-arrow {
-    width: 30px;
-    height: 30px;
-  }
-
-  .practice-card-arrow svg {
-    width: 16px;
+  .practice-consultation-note p {
+    font-size: 13px;
   }
 
   .practice-footer {
     gap: 10px;
-    margin-top: 27px;
+    margin-top: 22px;
+  }
+
+  .practice-footer-line {
+    max-width: 30px;
   }
 
   .practice-cta {
-    min-height: 53px;
-    padding: 0 17px;
-    gap: 10px;
+    min-height: 50px;
+    padding: 0 18px;
+    gap: 9px;
     font-size: 14px;
   }
 
   .practice-cta svg {
     width: 17px;
+    height: 17px;
   }
 }
 
-/* Reduced Motion */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .practice-container {
+    width: calc(100% - 22px);
+  }
+
+  .practice-card {
+    padding: 14px;
+  }
+
+  .practice-card-top h3 {
+    font-size: 16px;
+  }
+
+  .practice-footer-line {
+    display: none;
+  }
+
+  .practice-cta {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .practice-card,
   .practice-icon-box,
-  .practice-card-arrow,
+  .practice-card-link,
+  .practice-card-link svg,
   .practice-cta,
   .practice-cta svg {
-    transition: none;
+    transition: none !important;
+  }
+
+  .practice-card:hover,
+  .practice-card:hover .practice-icon-box,
+  .practice-cta:hover {
+    transform: none;
   }
 }
