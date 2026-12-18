@@ -1,0 +1,358 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   NEEM LEGAL DESIGN SYSTEM
+================================ */
+
+:root {
+  /* Brand Colors */
+  --green-dark: #071f19;
+  --green: #10392d;
+  --green-light: #1b4b3c;
+
+  --gold: #c6a15b;
+  --gold-light: #dfc58e;
+
+  --ivory: #f8f5ed;
+  --white: #ffffff;
+
+  /* Text Colors */
+  --text-dark: #17251f;
+  --text-muted: #68736d;
+  --text-soft: #d5ded8;
+
+  /* Background Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f5ed;
+  --bg-dark: #071f19;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Font Sizes */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 18px;
+  --fs-lg: 22px;
+  --fs-xl: 28px;
+  --fs-2xl: 36px;
+  --fs-3xl: 48px;
+  --fs-4xl: 60px;
+
+  /* Spacing */
+  --section-space: 80px;
+  --container-width: 1200px;
+
+  /* Borders */
+  --border-light: 1px solid rgba(7, 31, 25, 0.12);
+  --border-gold: 1px solid var(--gold);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 15px rgba(7, 31, 25, 0.06);
+  --shadow-md: 0 10px 30px rgba(7, 31, 25, 0.10);
+  --shadow-lg: 0 20px 50px rgba(7, 31, 25, 0.14);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Transitions */
+  --transition: all 0.3s ease;
+}
+
+/* ==============================
+   GLOBAL RESET
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-dark);
+  background: var(--bg-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--green-dark);
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--green);
+}
+
+/* ==============================
+   COMMON LAYOUT
+================================ */
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  width: 100%;
+  padding-block: var(--section-space);
+}
+
+.section-light {
+  background: var(--ivory);
+}
+
+.section-dark {
+  color: var(--white);
+  background: var(--green-dark);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--white);
+}
+
+/* ==============================
+   COMMON TYPOGRAPHY
+================================ */
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--gold);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  max-width: 800px;
+  margin-bottom: 20px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.section-description {
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  line-height: 1.8;
+}
+
+/* ==============================
+   COMMON BUTTONS
+================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  color: var(--green-dark);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-primary:hover {
+  color: var(--white);
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.btn-outline {
+  color: var(--white);
+  background: transparent;
+  border-color: var(--gold);
+}
+
+.btn-outline:hover {
+  color: var(--green-dark);
+  background: var(--gold);
+}
+
+/* ==============================
+   COMMON CARDS
+================================ */
+
+.card {
+  padding: 28px;
+  background: var(--white);
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==============================
+   FORM ELEMENTS
+================================ */
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  border: 1px solid rgba(7, 31, 25, 0.2);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: var(--transition);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #929b95;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --section-space: 60px;
+  }
+
+  .container {
+    width: min(100% - 36px, var(--container-width));
+  }
+
+  .section-title {
+    font-size: clamp(28px, 7vw, 38px);
+  }
+
+  .btn {
+    padding: 11px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-space: 48px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

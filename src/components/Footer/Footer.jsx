@@ -1,7 +1,285 @@
-import {Link} from "react-router-dom"; import "./Footer.css";
-export default function Footer(){return <footer className="footer"><div className="footer-bg-word">NEEM LEGAL</div><div className="footer-ring"/>
-<div className="footer-legal-art" aria-hidden="true">
-  <div className="footer-arch"><span>न्याय</span><i>INDIA · LEGAL COUNSEL</i></div>
-  <svg className="footer-scales" viewBox="0 0 220 150"><path d="M110 18v92M62 43h96M42 44l-20 44h40l-20-44zm136 0-20 44h40l-20-44z"/><path d="M110 18l-10 12h20l-10-12zM72 88h-20M148 88h20M76 110h68"/></svg>
-  <div className="footer-seal">§<small>NEEM<br/>LEGAL</small></div>
-</div><div className="container"><div className="footer-main"><div className="footer-brand"><Link to="/" className="footer-logo"><img src="/neem-legal-logo.png" alt="NEEM LEGAL" style={{width:"190px",height:"auto"}}/></Link><div className="footer-tagline"><span/><p>Professional Legal Services · Bengaluru</p></div><p className="footer-description">NEEM LEGAL provides professional legal assistance, documentation services, property-related legal scrutiny, litigation support and advisory services.</p><Link to="/consultation" className="footer-cta"><span>Book a Consultation</span><b>↗</b></Link></div><div className="footer-col"><span className="footer-col-number">01</span><h3>Explore</h3><Link to="/about">About</Link><Link to="/practice-areas">Practice Areas</Link><Link to="/attorneys">Advocate</Link><Link to="/faq">FAQ</Link></div><div className="footer-col"><span className="footer-col-number">02</span><h3>Services</h3><Link to="/practice-areas/property">Property & Real Estate</Link><Link to="/practice-areas/title-verification">Title Verification</Link><Link to="/practice-areas/legal-scrutiny">Legal Scrutiny</Link><Link to="/practice-areas/legal-drafting">Legal Drafting</Link></div><div className="footer-col footer-connect"><span className="footer-col-number">03</span><h3>Connect</h3><a href="mailto:attorneyshobha@gmail.com">attorneyshobha@gmail.com</a><a href="tel:+919886112141">9886112141</a><a href="https://www.neemlegal.com" target="_blank" rel="noopener noreferrer">www.neemlegal.com</a><div className="footer-location"><span className="footer-location-dot"/><div><strong>Bengaluru</strong><small>Karnataka, India</small></div></div></div></div><div className="footer-bottom"><span className="footer-copy">© 2026 NEEM LEGAL. All rights reserved.</span><div className="footer-legal"><span>Legal Disclaimer</span></div><span className="footer-india">ADV. SHOBHA.H.K · BENGALURU</span></div><p style={{marginTop:"18px",fontSize:"12px",opacity:.7,maxWidth:"850px"}}>Disclaimer: The information provided on this website is for general informational purposes and does not constitute legal advice or create an advocate-client relationship. A professional legal consultation should be obtained based on the specific facts and circumstances of each matter.</p></div></footer>}
+
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Scale,
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  ChevronRight,
+  ShieldCheck,
+} from "lucide-react";
+import "./Footer.css";
+
+const navigationLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Neem Legal", href: "/about" },
+  { label: "Practice Areas", href: "/practice-areas" },
+  { label: "Working Process", href: "/#working-process" },
+  { label: "Contact & Consultation", href: "/#contact" },
+];
+
+const practiceLinks = [
+  "Civil & Criminal Litigation",
+  "Property Law & Disputes",
+  "Family & Matrimonial Matters",
+  "Divorce & Family Counselling",
+  "Legal Documentation",
+  "Consumer Protection",
+  "Corporate Agreements",
+  "Mediation & Conciliation",
+];
+
+const contactItems = [
+  {
+    icon: MapPin,
+    title: "Office Address",
+    value:
+      "No. 24, A.S.V.N.V. Bhavan, Mezzanine Floor, K.G. Road, Bengaluru, Karnataka 560009",
+    href: "https://www.google.com/maps/search/?api=1&query=No.+24+A.S.V.N.V.+Bhavan+K.G.+Road+Bengaluru+Karnataka+560009",
+    external: true,
+  },
+  {
+    icon: Phone,
+    title: "Phone",
+    value: "+91 98861 12141",
+    href: "tel:+919886112141",
+  },
+  {
+    icon: Mail,
+    title: "Email",
+    value: "attorneyshobha@gmail.com",
+    href: "mailto:attorneyshobha@gmail.com",
+  },
+];
+
+const Footer = () => {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="neem-footer" id="site-footer">
+
+      {/* BACKGROUND LAYERS */}
+      <div className="footer-background" aria-hidden="true" />
+      <div className="footer-overlay" aria-hidden="true" />
+      <div className="footer-top-line" aria-hidden="true" />
+
+      <div className="footer-container">
+
+        {/* TOP BRAND STRIP */}
+        <motion.div
+          className="footer-top-brand"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="footer-top-brand-mark">
+            <Scale size={24} strokeWidth={1.4} />
+          </div>
+
+          <div className="footer-top-brand-text">
+            <span>NEEM LEGAL</span>
+            <p>Professional Legal Guidance</p>
+          </div>
+
+          <div className="footer-top-brand-rule" />
+
+          <p className="footer-top-brand-message">
+            Experience. Integrity. Commitment.
+          </p>
+        </motion.div>
+
+        {/* MAIN CONTENT */}
+        <div className="footer-main">
+
+          {/* BRAND INTRODUCTION */}
+          <motion.div
+            className="footer-brand-block"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <a href="/" className="footer-logo-link">
+              <img
+                src="/neem-legal-logo.png"
+                alt="NEEM LEGAL"
+                className="footer-logo"
+              />
+            </a>
+
+            <div className="footer-brand-caption">
+              <span />
+              <p>LAW. ADVICE. SOLUTIONS.</p>
+              <span />
+            </div>
+
+            <p className="footer-brand-description">
+              NEEM LEGAL is a Bengaluru based legal practice
+              led by Adv. Shobha H.K. Dedicated to providing
+              professional guidance, practical legal assistance
+              and attentive client service.
+            </p>
+
+            <div className="footer-experience-card">
+              <div className="footer-experience-number">
+                <strong>25</strong>
+                <span>+</span>
+              </div>
+
+              <div className="footer-experience-copy">
+                <strong>Years of Experience</strong>
+                <span>Professional Legal Practice</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* NAVIGATION */}
+          <motion.div
+            className="footer-content-column"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="footer-column-heading">
+              <span className="footer-heading-index">01</span>
+              <h3>Explore</h3>
+            </div>
+
+            <div className="footer-heading-accent" />
+
+            <ul className="footer-navigation-list">
+              {navigationLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href}>
+                    <ChevronRight size={15} />
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* PRACTICE AREAS */}
+          <motion.div
+            className="footer-content-column"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <div className="footer-column-heading">
+              <span className="footer-heading-index">02</span>
+              <h3>Our Services</h3>
+            </div>
+
+            <div className="footer-heading-accent" />
+
+            <ul className="footer-navigation-list">
+              {practiceLinks.map((item) => (
+                <li key={item}>
+                  <a href="/practice-areas">
+                    <ChevronRight size={15} />
+                    <span>{item}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* CONTACT */}
+          <motion.div
+            className="footer-content-column footer-contact-block"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            <div className="footer-column-heading">
+              <span className="footer-heading-index">03</span>
+              <h3>Contact Us</h3>
+            </div>
+
+            <div className="footer-heading-accent" />
+
+            <div className="footer-contact-list">
+              {contactItems.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    className="footer-contact-card"
+                    target={item.external ? "_blank" : undefined}
+                    rel={
+                      item.external
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    <div className="footer-contact-symbol">
+                      <Icon size={20} strokeWidth={1.6} />
+                    </div>
+
+                    <div className="footer-contact-copy">
+                      <span>{item.title}</span>
+                      <p>{item.value}</p>
+                    </div>
+
+                    <ArrowUpRight
+                      size={16}
+                      className="footer-contact-open"
+                    />
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* PROFESSIONAL CREDENTIAL STRIP */}
+        <div className="footer-credential">
+          <div className="footer-credential-icon">
+            <ShieldCheck size={22} strokeWidth={1.5} />
+          </div>
+
+          <p>
+            <strong>Adv. Shobha H.K.</strong>
+            <span>B.Com., LL.B.</span>
+            <span>Practicing Advocate</span>
+          </p>
+
+          <span className="footer-credential-divider" />
+
+          <p className="footer-credential-note">
+            Professional Guidance with Experience and Integrity
+          </p>
+        </div>
+
+        {/* BOTTOM BAR */}
+        <div className="footer-bottom">
+          <p className="footer-copyright">
+            © {year} NEEM LEGAL. All Rights Reserved.
+          </p>
+
+          <div className="footer-bottom-links">
+            <a href="/privacy-policy">Privacy Policy</a>
+            <span />
+            <a href="/terms-and-conditions">Terms & Conditions</a>
+          </div>
+
+          <a href="#site-footer" className="footer-back-top">
+            <span>NEEM LEGAL</span>
+            <Scale size={19} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

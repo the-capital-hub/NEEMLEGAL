@@ -148,9 +148,9 @@
   font-family: "Playfair Display", serif;
 
   font-size: clamp(
-    60px,
+    46px,
     7vw,
-    100px
+    72px
   );
 
   font-weight: 400;

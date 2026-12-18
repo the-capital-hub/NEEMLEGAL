@@ -7,47 +7,50 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  /* =====================================================
-     SCROLL DETECTION
-  ===================================================== */
-
+  // Scroll detection
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 35);
     };
 
     onScroll();
-
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  /* =====================================================
-     LOCK BODY SCROLL WHEN MOBILE MENU IS OPEN
-  ===================================================== */
-
+  // Preserve and restore previous body overflow
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
-  /* =====================================================
-     CLOSE MOBILE MENU
-  ===================================================== */
+  // Escape key closes mobile menu
+  useEffect(() => {
+    if (!open) return;
 
-  const closeMenu = () => {
-    setOpen(false);
-  };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
 
-  /* =====================================================
-     NAV LINK CLASS
-  ===================================================== */
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const closeMenu = () => setOpen(false);
 
   const navClass = ({ isActive }) =>
     `nav-item ${isActive ? "active" : ""}`;
@@ -56,10 +59,7 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="container nav-inner">
 
-        {/* =================================================
-            LOGO
-        ================================================= */}
-
+        {/* Brand Logo */}
         <Link
           className="brand"
           to="/"
@@ -70,53 +70,37 @@ export default function Navbar() {
             className="brand-logo"
             src="/neem-legal-logo.png"
             alt="NEEM LEGAL"
+            width="220"
+            height="60"
           />
         </Link>
 
-
-        {/* =================================================
-            MOBILE HAMBURGER
-        ================================================= */}
-
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
           className={`hamb ${open ? "active" : ""}`}
           onClick={() => setOpen((prev) => !prev)}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
+          aria-controls="main-navigation"
         >
           <i />
           <i />
         </button>
 
-
-        {/* =================================================
-            NAVIGATION
-        ================================================= */}
-
+        {/* Main Navigation */}
         <nav
+          id="main-navigation"
           className={`nav-links ${open ? "open" : ""}`}
           aria-label="Main navigation"
         >
-
-          <NavLink
-            to="/"
-            end
-            className={navClass}
-            onClick={closeMenu}
-          >
+          <NavLink to="/" end className={navClass} onClick={closeMenu}>
             Home
           </NavLink>
 
-
-          <NavLink
-            to="/about"
-            className={navClass}
-            onClick={closeMenu}
-          >
+          <NavLink to="/about" className={navClass} onClick={closeMenu}>
             About
           </NavLink>
-
 
           <NavLink
             to="/practice-areas"
@@ -126,7 +110,6 @@ export default function Navbar() {
             Practice Areas
           </NavLink>
 
-
           <NavLink
             to="/attorneys"
             className={navClass}
@@ -135,29 +118,15 @@ export default function Navbar() {
             Advocate
           </NavLink>
 
-
-          <NavLink
-            to="/faq"
-            className={navClass}
-            onClick={closeMenu}
-          >
+          <NavLink to="/faq" className={navClass} onClick={closeMenu}>
             FAQ
           </NavLink>
 
-
-          <NavLink
-            to="/contact"
-            className={navClass}
-            onClick={closeMenu}
-          >
+          <NavLink to="/contact" className={navClass} onClick={closeMenu}>
             Contact
           </NavLink>
 
-
-          {/* =================================================
-              CONSULTATION
-          ================================================= */}
-
+          {/* Consultation CTA */}
           <NavLink
             to="/consultation"
             className={({ isActive }) =>
@@ -166,12 +135,10 @@ export default function Navbar() {
             onClick={closeMenu}
           >
             <span>Consultation</span>
-            <b>↗</b>
+            <b aria-hidden="true">↗</b>
           </NavLink>
-
         </nav>
       </div>
     </header>
   );
 }
-
