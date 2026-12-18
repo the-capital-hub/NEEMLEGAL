@@ -1,1361 +1,986 @@
-/* =========================================================
-   NEEM LEGAL — CONSULTATION PAGE
-========================================================= */
 
-.consultation-page {
-  --green: #082e23;
-  --green-dark: #06251d;
+/* ==========================================
+   NEEM LEGAL | CONSULTATION PAGE
+   Forest Green, Ivory & Gold
+========================================== */
 
-  --cream: #f7f3ea;
-  --cream-soft: #fbf9f4;
-  --cream-dark: #ebe4d7;
+.neem-consultation {
+  --con-forest: #071f19;
+  --con-green: #10392d;
+  --con-gold: #c6a15b;
+  --con-gold-light: #ead7ad;
+  --con-ivory: #f8f5ed;
+  --con-white: #fffdf8;
+  --con-text: #465249;
+  --con-muted: #777d74;
 
-  --gold: #d3b36b;
-  --gold-dark: #b08d42;
-
-  --muted: #737b76;
-
-  position: relative;
-
+  width: 100%;
   overflow: hidden;
-
-  background: var(--cream);
-
-  color: var(--green);
+  background: var(--con-ivory);
+  color: var(--con-forest);
+  font-family: var(--font-body, "Inter", sans-serif);
 }
 
-
-.consultation-page *,
-.consultation-page *::before,
-.consultation-page *::after {
+.neem-consultation *,
+.neem-consultation *::before,
+.neem-consultation *::after {
   box-sizing: border-box;
 }
 
-
-.consultation-page a {
-  color: inherit;
-  text-decoration: none;
-}
-
-
-.consultation-page .container {
-  width: min(1180px, calc(100% - 56px));
-
+.consult-container {
+  width: min(91%, 1320px);
   margin: 0 auto;
 }
 
-
-/* =========================================================
+/* ==========================================
    HERO
-========================================================= */
+========================================== */
 
-.consultation-hero {
+.consult-hero {
   position: relative;
-
-  min-height: 560px;
-
+  isolation: isolate;
   display: flex;
-
   align-items: center;
-
+  min-height: 285px;
+  padding: 55px 0;
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      135deg,
-      #082e23 0%,
-      #0b3a2c 55%,
-      #06251d 100%
-    );
-
-  color: var(--cream);
+  background: var(--con-forest);
+  color: white;
 }
 
-
-.consultation-hero::before {
-  content: "";
-
+.consult-hero-bg {
   position: absolute;
-
-  width: 650px;
-  height: 650px;
-
-  right: -340px;
-  top: -370px;
-
-  border:
-    1px solid rgba(211, 179, 107, 0.14);
-
-  border-radius: 50%;
+  z-index: -2;
+  inset: 0;
+  background: url("/images/consultation-hero-bg.webp")
+    center 48% / cover no-repeat;
 }
 
-
-.consultation-hero::after {
-  content: "";
-
+.consult-hero-overlay {
   position: absolute;
-
-  width: 430px;
-  height: 430px;
-
-  right: -225px;
-  top: -235px;
-
-  border:
-    1px solid rgba(211, 179, 107, 0.08);
-
-  border-radius: 50%;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 18, 13, 0.96) 0%,
+    rgba(7, 18, 13, 0.88) 39%,
+    rgba(7, 18, 13, 0.48) 72%,
+    rgba(7, 18, 13, 0.2) 100%
+  );
 }
 
-
-/* =========================================================
-   HERO DETAIL
-========================================================= */
-
-.consultation-hero-detail {
-  position: absolute;
-
-  right: 8%;
-  bottom: 90px;
-
-  width: 120px;
-  height: 120px;
-
-  border:
-    1px solid rgba(211, 179, 107, 0.20);
-
-  border-radius: 50%;
-}
-
-
-.consultation-hero-detail::before,
-.consultation-hero-detail::after {
-  content: "";
-
-  position: absolute;
-
-  top: 50%;
-  left: -35px;
-
-  width: 190px;
-  height: 1px;
-
-  background:
-    rgba(211, 179, 107, 0.12);
-
-  transform: rotate(45deg);
-}
-
-
-.consultation-hero-detail::after {
-  transform: rotate(-45deg);
-}
-
-
-.consultation-hero-detail span {
-  position: absolute;
-
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: var(--gold);
-}
-
-
-.consultation-hero-detail span:nth-child(1) {
-  top: 17px;
-  left: 17px;
-}
-
-
-.consultation-hero-detail span:nth-child(2) {
-  right: 17px;
-  bottom: 17px;
-}
-
-
-.consultation-hero-detail span:nth-child(3) {
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-}
-
-
-/* =========================================================
-   HERO INNER
-========================================================= */
-
-.consultation-hero-inner {
-  position: relative;
-
-  z-index: 2;
-
-  padding:
-    105px 0 90px;
-}
-
-
-.consultation-hero-content {
-  max-width: 820px;
-}
-
-
-/* =========================================================
-   EYEBROW
-========================================================= */
-
-.consultation-eyebrow {
+.consult-hero-inner {
   display: flex;
-
   align-items: center;
-
-  gap: 12px;
+  justify-content: space-between;
+  gap: 30px;
 }
 
-
-.consultation-eyebrow span {
-  width: 40px;
-  height: 1px;
-
-  background: var(--gold);
+.consult-hero-content {
+  max-width: 680px;
 }
 
-
-.consultation-eyebrow p {
-  margin: 0;
-
-  color: var(--gold);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.18em;
-
-  text-transform: uppercase;
-}
-
-
-/* =========================================================
-   HERO TITLE
-========================================================= */
-
-.consultation-hero h1 {
-  margin: 28px 0 0;
-
-  color: var(--cream-soft);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size:
-    clamp(46px, 7vw, 88px);
-
-  font-weight: 400;
-
-  letter-spacing: -0.07em;
-
-  line-height: 0.85;
-}
-
-
-.consultation-hero h1 em {
-  color: var(--gold);
-
-  font-style: italic;
-}
-
-
-/* =========================================================
-   HERO COPY
-========================================================= */
-
-.consultation-hero-content > p {
-  max-width: 540px;
-
-  margin: 32px 0 0;
-
-  color:
-    rgba(247, 243, 234, 0.55);
-
-  font-size: 13px;
-
-  line-height: 1.85;
-}
-
-
-/* =========================================================
-   HERO META
-========================================================= */
-
-.consultation-hero-meta {
+.consult-eyebrow {
   display: flex;
-
   align-items: center;
-
-  flex-wrap: wrap;
-
-  gap: 12px;
-
-  margin-top: 30px;
-
-  color:
-    rgba(247, 243, 234, 0.30);
-
+  gap: 10px;
+  color: var(--con-gold-light);
   font-size: 11px;
-
   font-weight: 800;
-
-  letter-spacing: 0.16em;
+  letter-spacing: 1.8px;
 }
 
-
-.consultation-hero-meta i {
-  width: 3px;
-  height: 3px;
-
-  border-radius: 50%;
-
-  background: var(--gold);
+.consult-eyebrow i {
+  width: 35px;
+  height: 2px;
+  background: var(--con-gold);
 }
 
-
-/* =========================================================
-   PROCESS SECTION
-========================================================= */
-
-.consultation-section {
-  padding:
-    105px 0 115px;
-
-  background: var(--cream);
-}
-
-
-.consultation-layout {
-  display: grid;
-
-  grid-template-columns:
-    minmax(280px, 0.65fr)
-    minmax(0, 1.35fr);
-
-  gap: 100px;
-
-  align-items: start;
-}
-
-
-/* =========================================================
-   SIDEBAR
-========================================================= */
-
-.consultation-sidebar {
-  position: sticky;
-
-  top: 100px;
-}
-
-
-.consultation-sidebar-label {
-  display: flex;
-
-  align-items: center;
-
-  gap: 11px;
-}
-
-
-.consultation-sidebar-label span {
-  width: 38px;
-  height: 1px;
-
-  background: var(--gold-dark);
-}
-
-
-.consultation-sidebar-label p {
-  margin: 0;
-
-  color: var(--gold-dark);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.17em;
-
-  text-transform: uppercase;
-}
-
-
-.consultation-sidebar h2 {
-  margin: 25px 0 0;
-
-  color: var(--green);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size:
-    clamp(48px, 5vw, 70px);
-
-  font-weight: 400;
-
-  letter-spacing: -0.06em;
-
-  line-height: 0.88;
-}
-
-
-.consultation-sidebar h2 em {
-  color: var(--gold-dark);
-
-  font-style: italic;
-}
-
-
-.consultation-sidebar-copy {
-  max-width: 390px;
-
-  margin: 27px 0 0;
-
-  color: var(--muted);
-
-  font-size: 12px;
-
-  line-height: 1.85;
-}
-
-
-/* =========================================================
-   PROCESS MAIN
-========================================================= */
-
-.consultation-main {
-  border-top:
-    1px solid rgba(8, 46, 35, 0.14);
-}
-
-
-/* =========================================================
-   STEP
-========================================================= */
-
-.consultation-step {
-  display: grid;
-
-  grid-template-columns:
-    55px
-    minmax(0, 1fr)
-    30px;
-
-  align-items: center;
-
-  gap: 22px;
-
-  min-height: 125px;
-
-  padding: 23px 0;
-
-  border-bottom:
-    1px solid rgba(8, 46, 35, 0.12);
-
-  transition:
-    padding-left 0.25s ease,
-    background 0.25s ease;
-}
-
-
-.consultation-step:hover {
-  padding-left: 10px;
-
-  background:
-    rgba(8, 46, 35, 0.025);
-}
-
-
-/* =========================================================
-   STEP NUMBER
-========================================================= */
-
-.consultation-step-number {
-  color: var(--gold-dark);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size: 13px;
-}
-
-
-/* =========================================================
-   STEP CONTENT
-========================================================= */
-
-.consultation-step-content h3 {
-  margin: 0;
-
-  color: var(--green);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size: 25px;
-
-  font-weight: 400;
-
-  letter-spacing: -0.025em;
-}
-
-
-.consultation-step-content p {
-  max-width: 600px;
-
-  margin: 8px 0 0;
-
-  color: var(--muted);
-
-  font-size: 12px;
-
-  line-height: 1.75;
-}
-
-
-/* =========================================================
-   STEP ARROW
-========================================================= */
-
-.consultation-step-arrow {
-  color: var(--gold-dark);
-
-  font-size: 17px;
-
-  font-weight: 400;
-
-  opacity: 0.55;
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-
-.consultation-step:hover
-.consultation-step-arrow {
-  opacity: 1;
-
-  transform:
-    translate(3px, -3px);
-}
-
-
-/* =========================================================
-   PREPARATION
-========================================================= */
-
-.consultation-preparation {
-  padding:
-    100px 0 110px;
-
-  background: var(--cream-dark);
-}
-
-
-.consultation-preparation-grid {
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 0.8fr)
-    minmax(0, 1.2fr);
-
-  gap: 100px;
-
-  align-items: start;
-}
-
-
-.consultation-label {
-  display: flex;
-
-  align-items: center;
-
-  gap: 11px;
-}
-
-
-.consultation-label span {
-  width: 37px;
-  height: 1px;
-
-  background: var(--gold-dark);
-}
-
-
-.consultation-label p {
-  margin: 0;
-
-  color: var(--gold-dark);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.17em;
-
-  text-transform: uppercase;
-}
-
-
-.consultation-preparation-heading h2 {
-  margin: 25px 0 0;
-
-  color: var(--green);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size:
-    clamp(49px, 5.5vw, 75px);
-
-  font-weight: 400;
-
-  letter-spacing: -0.065em;
-
-  line-height: 0.87;
-}
-
-
-.consultation-preparation-heading h2 em {
-  color: var(--gold-dark);
-
-  font-style: italic;
-}
-
-
-/* =========================================================
-   PREPARATION LIST
-========================================================= */
-
-.consultation-preparation-list {
-  border-top:
-    1px solid rgba(8, 46, 35, 0.14);
-}
-
-
-.consultation-preparation-item {
-  display: grid;
-
-  grid-template-columns:
-    45px
-    minmax(0, 1fr);
-
-  gap: 20px;
-
-  align-items: center;
-
-  min-height: 78px;
-
-  border-bottom:
-    1px solid rgba(8, 46, 35, 0.12);
-}
-
-
-.consultation-preparation-item span {
-  color: var(--gold-dark);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size: 12px;
-}
-
-
-.consultation-preparation-item p {
-  margin: 0;
-
-  color: var(--green);
-
-  font-size: 11px;
-
+.consult-hero h1 {
+  margin: 13px 0 12px;
+  color: var(--con-white);
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(46px, 5.5vw, 68px);
   font-weight: 600;
-
-  line-height: 1.6;
+  line-height: 1.08;
 }
 
-
-/* =========================================================
-   CTA
-========================================================= */
-
-.consultation-cta {
-  padding:
-    105px 0 45px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #082e23 0%,
-      #0b3a2c 100%
-    );
-
-  color: var(--cream);
+.consult-hero h1 em {
+  display: block;
+  color: #e8bd65;
+  font-weight: 500;
 }
 
+.consult-hero-content > p {
+  max-width: 465px;
+  margin: 0;
+  padding-left: 15px;
+  border-left: 2px solid var(--con-gold);
+  color: rgba(255, 253, 248, 0.87);
+  font-size: 13px;
+  line-height: 1.8;
+}
 
-.consultation-cta-inner {
+.consult-hero-caption {
   display: flex;
-
-  flex-direction: column;
-
   align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: var(--con-gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
 
+.consult-hero-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  margin-right: 45px;
+  border: 1px solid rgba(198, 161, 91, 0.48);
+  border-radius: 50%;
+  background: rgba(198, 161, 91, 0.045);
+  box-shadow: inset 0 0 0 9px rgba(198, 161, 91, 0.06);
+  color: var(--con-gold-light);
+}
+
+/* ==========================================
+   FEATURE STRIP
+========================================== */
+
+.consult-features {
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.3);
+  background: #fffaf0;
+}
+
+.consult-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.consult-feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 55px;
+  padding: 5px 12px;
+  border-right: 1px solid var(--con-gold);
+  color: #b7812e;
+}
+
+.consult-feature:last-child {
+  border-right: 0;
+}
+
+.consult-feature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.consult-feature strong {
+  color: var(--con-green);
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.consult-feature span {
+  color: #687067;
+  font-size: 12px;
+}
+
+/* ==========================================
+   MAIN BOOKING SECTION
+========================================== */
+
+.consult-main {
+  padding: 32px 0 40px;
+  background:
+    radial-gradient(
+      ellipse at 15% 30%,
+      rgba(198, 161, 91, 0.08),
+      transparent 42%
+    ),
+    var(--con-ivory);
+}
+
+.consult-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.72fr;
+  align-items: stretch;
+  gap: 21px;
+}
+
+/* ==========================================
+   INFORMATION CARD
+========================================== */
+
+.consult-info-card,
+.consult-booking-card {
+  min-width: 0;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 13px;
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow: 0 10px 30px rgba(7, 31, 25, 0.035);
+}
+
+.consult-info-card {
+  padding: 25px 21px;
+}
+
+.consult-kicker {
+  color: #a77c37;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.consult-info-card h2 {
+  margin: 10px 0 10px;
+  color: var(--con-green);
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(28px, 2.8vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.consult-info-card h2 em {
+  display: block;
+  color: #b78132;
+  font-weight: 500;
+}
+
+.consult-info-intro {
+  margin: 0;
+  color: #59635a;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.consult-info-list {
+  margin-top: 16px;
+}
+
+.consult-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(198, 161, 91, 0.33);
+}
+
+.consult-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: linear-gradient(140deg, #d5a94f, #a9782c);
+  color: white;
+}
+
+.consult-info-item > div {
+  min-width: 0;
+}
+
+.consult-info-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--con-green);
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.consult-info-item p {
+  margin: 0;
+  color: #59635a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.consult-info-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 9px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(198, 161, 91, 0.4);
+}
+
+.consult-info-contact > span {
+  color: #a77c37;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.consult-info-contact a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--con-green);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.consult-info-contact a svg {
+  flex-shrink: 0;
+  color: #a77c37;
+}
+
+/* ==========================================
+   BOOKING FORM CARD
+========================================== */
+
+.consult-booking-card {
+  padding: 24px 25px;
+}
+
+.consult-form-heading {
+  margin-bottom: 22px;
   text-align: center;
 }
 
-
-/* =========================================================
-   CTA LABEL
-========================================================= */
-
-.consultation-cta-label {
+.consult-form-ornament {
   display: flex;
-
   align-items: center;
-
-  gap: 12px;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 8px;
+  color: #a77c37;
 }
 
-
-.consultation-cta-label span {
-  width: 30px;
+.consult-form-ornament span {
+  width: 62px;
   height: 1px;
-
-  background: var(--gold);
+  background: var(--con-gold);
 }
 
-
-.consultation-cta-label p {
-  margin: 0;
-
-  color: var(--gold);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.18em;
-
-  text-transform: uppercase;
+.consult-form-heading h2 {
+  margin: 7px 0;
+  color: var(--con-green);
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(29px, 3vw, 39px);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-
-/* =========================================================
-   CTA TITLE
-========================================================= */
-
-.consultation-cta h2 {
-  margin: 25px 0 0;
-
-  color: var(--cream-soft);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size:
-    clamp(55px, 6vw, 82px);
-
-  font-weight: 400;
-
-  letter-spacing: -0.065em;
-
-  line-height: 0.86;
+.consult-form-heading > p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #626a61;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
-
-.consultation-cta h2 em {
-  color: var(--gold);
-
-  font-style: italic;
-}
-
-
-/* =========================================================
-   CTA COPY
-========================================================= */
-
-.consultation-cta-inner > p {
-  max-width: 520px;
-
-  margin: 25px auto 0;
-
-  color:
-    rgba(247, 243, 234, 0.47);
-
-  font-size: 11px;
-
-  line-height: 1.85;
-}
-
-
-/* =========================================================
-   CONTACT DETAILS
-========================================================= */
-
-.consultation-contact-details {
+.consult-form {
   display: flex;
-
-  justify-content: center;
-
-  gap: 60px;
-
-  margin-top: 38px;
-
-  padding-top: 25px;
-
-  border-top:
-    1px solid rgba(247, 243, 234, 0.10);
-}
-
-
-.consultation-contact-details > div {
-  display: flex;
-
   flex-direction: column;
-
-  gap: 6px;
-
-  min-width: 170px;
+  gap: 16px;
 }
 
-
-.consultation-contact-details small {
-  color:
-    rgba(247, 243, 234, 0.30);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.16em;
+.consult-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
 }
 
-
-.consultation-contact-details a {
-  color: var(--cream);
-
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-
-  font-size: 18px;
-
-  transition:
-    color 0.25s ease;
-}
-
-
-.consultation-contact-details a:hover {
-  color: var(--gold);
-}
-
-
-/* =========================================================
-   CTA ACTIONS
-========================================================= */
-
-.consultation-cta-actions {
+.consult-form-group {
   display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
+  flex-direction: column;
   gap: 10px;
-
-  margin-top: 30px;
+  min-width: 0;
 }
 
-
-.consultation-primary-button,
-.consultation-secondary-button {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 15px;
-
-  min-height: 49px;
-
-  padding:
-    0 17px 0 20px;
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: 0.12em;
-
-  text-transform: uppercase;
-
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease;
-}
-
-
-.consultation-primary-button {
-  background: var(--gold);
-
-  color: var(--green);
-}
-
-
-.consultation-primary-button b,
-.consultation-secondary-button b {
-  font-size: 15px;
-
-  font-weight: 400;
-}
-
-
-.consultation-secondary-button {
-  border:
-    1px solid rgba(211, 179, 107, 0.50);
-
-  color: var(--cream);
-}
-
-
-.consultation-primary-button:hover,
-.consultation-secondary-button:hover {
-  transform:
-    translateY(-3px);
-}
-
-
-.consultation-primary-button:hover {
-  background: #e0c377;
-}
-
-
-.consultation-secondary-button:hover {
-  background:
-    rgba(211, 179, 107, 0.08);
-
-  color: var(--gold);
-}
-
-
-/* =========================================================
-   CTA BOTTOM
-========================================================= */
-
-.consultation-cta-bottom {
-  width: 100%;
-
+.consult-form-group > label {
   display: flex;
-
   align-items: center;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 12px;
-
-  margin-top: 65px;
-
-  padding-top: 17px;
-
-  border-top:
-    1px solid rgba(247, 243, 234, 0.09);
-
-  color:
-    rgba(247, 243, 234, 0.24);
-
-  font-size: 11px;
-
+  gap: 8px;
+  color: var(--con-green);
+  font-size: 12px;
   font-weight: 800;
-
-  letter-spacing: 0.15em;
 }
 
+.consult-form-group > label svg {
+  color: #b78132;
+}
 
-.consultation-cta-bottom i {
-  width: 3px;
-  height: 3px;
+.consult-form-group > label > span {
+  color: #a77c37;
+}
 
+.consult-input {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid rgba(171, 133, 70, 0.55);
+  border-radius: 7px;
+  outline: none;
+  background: #fffdf8;
+  color: #29372f;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 12px;
+  transition: 0.25s ease;
+}
+
+.consult-input:focus {
+  border-color: var(--con-gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.12);
+}
+
+.consult-form-group small {
+  color: #777d74;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* TIME SLOTS */
+
+.consult-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.consult-time-slot {
+  min-height: 38px;
+  padding: 6px 4px;
+  border: 1px solid rgba(171, 133, 70, 0.55);
+  border-radius: 7px;
+  background: #fffdf8;
+  color: #344139;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.consult-time-slot:hover {
+  border-color: var(--con-gold);
+  background: #f8efd9;
+}
+
+.consult-time-slot.selected {
+  border-color: #bd8a32;
+  background: linear-gradient(135deg, #d8a43d, #b77c24);
+  color: white;
+  box-shadow: 0 4px 12px rgba(183, 124, 36, 0.2);
+}
+
+/* CONSULTATION MODE */
+
+.consult-mode-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.consult-mode-option {
+  min-height: 39px;
+  border: 1px solid rgba(171, 133, 70, 0.48);
+  border-radius: 6px;
+  background: #fffdf8;
+  color: #4e5a50;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.consult-mode-option:hover {
+  border-color: var(--con-gold);
+}
+
+.consult-mode-option.active {
+  border-color: var(--con-green);
+  background: var(--con-green);
+  color: white;
+}
+
+/* PERSONAL DETAILS */
+
+.consult-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.consult-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid rgba(171, 133, 70, 0.52);
+  border-radius: 7px;
+  background: #fffdf8;
+  transition: 0.25s ease;
+}
+
+.consult-field:focus-within {
+  border-color: var(--con-gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.1);
+}
+
+.consult-field > svg {
+  flex-shrink: 0;
+  color: #a77c37;
+}
+
+.consult-field input,
+.consult-field select,
+.consult-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #29372f;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 12px;
+}
+
+.consult-field input,
+.consult-field select {
+  height: 42px;
+}
+
+.consult-field input::placeholder,
+.consult-field textarea::placeholder {
+  color: #60685f;
+  opacity: 1;
+}
+
+.consult-field select {
+  cursor: pointer;
+}
+
+.consult-field select option {
+  color: #29372f;
+}
+
+.consult-textarea-field {
+  align-items: flex-start;
+  min-height: 94px;
+  padding-top: 12px;
+}
+
+.consult-textarea-field textarea {
+  min-height: 72px;
+  padding: 0;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* STATUS AND SUBMIT */
+
+.consult-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.consult-status svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.consult-status.success {
+  border: 1px solid #b7d6c2;
+  background: #edf7f0;
+  color: #235b37;
+}
+
+.consult-status.error {
+  border: 1px solid #e4b8b0;
+  background: #fff1ef;
+  color: #9c3428;
+}
+
+.consult-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 440px);
+  min-height: 47px;
+  margin: 0 auto;
+  padding: 0 18px;
+  border: 1px solid var(--con-green);
+  border-radius: 30px;
+  background: var(--con-green);
+  color: white;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.consult-submit-button svg {
+  color: var(--con-gold-light);
+  transition: transform 0.25s ease;
+}
+
+.consult-submit-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--con-gold);
+  background: var(--con-gold);
+  color: var(--con-forest);
+}
+
+.consult-submit-button:hover svg {
+  transform: translateX(4px);
+  color: var(--con-forest);
+}
+
+.consult-form-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  margin: -5px 0 0;
+  color: #777d74;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.consult-form-note svg {
+  flex-shrink: 0;
+  color: #a77c37;
+}
+
+/* ==========================================
+   BOTTOM CTA
+========================================== */
+
+.consult-cta {
+  position: relative;
+  isolation: isolate;
+  min-height: 205px;
+  padding: 32px 0;
+  overflow: hidden;
+  background: var(--con-forest);
+  color: white;
+}
+
+.consult-cta-bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("/images/attorney-cta-bg.png")
+    center / cover no-repeat;
+}
+
+.consult-cta-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 31, 25, 0.2) 0%,
+    rgba(7, 31, 25, 0.88) 30%,
+    rgba(7, 31, 25, 0.97) 100%
+  );
+}
+
+.consult-cta-inner {
+  display: grid;
+  grid-template-columns: 0.32fr 1fr auto;
+  align-items: center;
+  gap: 27px;
+}
+
+.consult-cta-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 125px;
+  margin: auto;
+  border: 1px solid rgba(198, 161, 91, 0.55);
   border-radius: 50%;
-
-  background: var(--gold-dark);
+  background: rgba(198, 161, 91, 0.06);
+  box-shadow: inset 0 0 0 7px rgba(198, 161, 91, 0.07);
+  color: var(--con-gold-light);
 }
 
+.consult-cta-content > span {
+  color: var(--con-gold-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
 
-/* =========================================================
+.consult-cta-content h2 {
+  margin: 8px 0;
+  color: white;
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(30px, 3.3vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.consult-cta-content h2 em {
+  color: #e8bd65;
+  font-weight: 500;
+}
+
+.consult-cta-content p {
+  margin: 0;
+  color: rgba(255, 253, 248, 0.82);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.consult-call-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 0 19px;
+  border: 1px solid var(--con-gold);
+  border-radius: 30px;
+  background: linear-gradient(135deg, #e8c675, #c49a4c);
+  color: var(--con-forest);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.consult-call-button:hover {
+  transform: translateY(-3px);
+  background: transparent;
+  color: var(--con-gold-light);
+}
+
+/* ==========================================
    TABLET
-========================================================= */
+========================================== */
 
-@media (max-width: 1000px) {
-
-  .consultation-page .container {
-    width:
-      min(900px, calc(100% - 44px));
+@media (max-width: 1050px) {
+  .consult-layout {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 15px;
   }
 
-
-  .consultation-layout {
-    gap: 60px;
+  .consult-info-card {
+    padding: 20px 16px;
   }
 
-
-  .consultation-preparation-grid {
-    gap: 60px;
+  .consult-booking-card {
+    padding: 21px 18px;
   }
 
+  .consult-selection-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 
-  .consultation-hero-detail {
-    right: 4%;
+  .consult-cta-inner {
+    grid-template-columns: 0.25fr 1fr;
+  }
+
+  .consult-call-button {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
-
-/* =========================================================
-   TABLET SMALL
-========================================================= */
-
-@media (max-width: 800px) {
-
-  .consultation-hero-inner {
-    padding:
-      95px 0 80px;
-  }
-
-
-  .consultation-layout {
-    grid-template-columns: 1fr;
-
-    gap: 50px;
-  }
-
-
-  .consultation-sidebar {
-    position: static;
-  }
-
-
-  .consultation-sidebar-copy {
-    max-width: 600px;
-  }
-
-
-  .consultation-preparation-grid {
-    grid-template-columns: 1fr;
-
-    gap: 50px;
-  }
-
-
-  .consultation-hero-detail {
-    opacity: 0.5;
-  }
-}
-
-
-/* =========================================================
+/* ==========================================
    MOBILE
-========================================================= */
+========================================== */
 
-@media (max-width: 600px) {
-
-  .consultation-page .container {
-    width:
-      calc(100% - 34px);
+@media (max-width: 760px) {
+  .consult-container {
+    width: calc(100% - 36px);
   }
 
-
-  /* HERO */
-
-  .consultation-hero {
-    min-height: 500px;
+  .consult-hero {
+    min-height: 260px;
+    padding: 33px 0;
   }
 
-
-  .consultation-hero-inner {
-    padding:
-      82px 0 70px;
+  .consult-hero-symbol {
+    display: none;
   }
 
-
-  .consultation-hero h1 {
-    font-size:
-      clamp(45px, 12vw, 58px);
-
-    line-height: 0.90;
+  .consult-hero-overlay {
+    background: rgba(7, 31, 25, 0.86);
   }
 
-
-  .consultation-hero-content > p {
-    max-width: 370px;
-
-    margin-top: 24px;
-
-    font-size: 11px;
-
-    line-height: 1.75;
+  .consult-hero h1 {
+    font-size: 48px;
   }
 
-
-  .consultation-hero-meta {
-    margin-top: 24px;
-
-    font-size: 11px;
+  .consult-features {
+    padding: 12px 0;
   }
 
-
-  .consultation-hero-detail {
-    right: -45px;
-    bottom: 75px;
-
-    transform:
-      scale(0.75);
+  .consult-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
   }
 
-
-  /* PROCESS */
-
-  .consultation-section {
-    padding:
-      70px 0 78px;
+  .consult-feature {
+    justify-content: flex-start;
+    border-right: 0;
+    padding-left: 10px;
   }
 
-
-  .consultation-layout {
-    gap: 40px;
+  .consult-feature:nth-child(odd) {
+    border-right: 1px solid var(--con-gold);
   }
 
-
-  .consultation-sidebar h2 {
-    font-size:
-      clamp(42px, 11vw, 54px);
-  }
-
-
-  .consultation-sidebar-copy {
-    font-size: 10.5px;
-  }
-
-
-  .consultation-step {
-    grid-template-columns:
-      35px
-      minmax(0, 1fr)
-      20px;
-
-    gap: 10px;
-
-    min-height: 110px;
-
-    padding: 20px 0;
-  }
-
-
-  .consultation-step:hover {
-    padding-left: 0;
-  }
-
-
-  .consultation-step-content h3 {
-    font-size: 21px;
-  }
-
-
-  .consultation-step-content p {
-    font-size: 9.5px;
-
-    line-height: 1.7;
-  }
-
-
-  .consultation-step-arrow {
+  .consult-feature strong {
     font-size: 14px;
   }
 
-
-  /* PREPARATION */
-
-  .consultation-preparation {
-    padding:
-      72px 0 80px;
+  .consult-main {
+    padding: 25px 0 30px;
   }
 
-
-  .consultation-preparation-grid {
-    gap: 40px;
+  .consult-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
   }
 
-
-  .consultation-preparation-heading h2 {
-    font-size:
-      clamp(43px, 11vw, 56px);
+  .consult-info-card,
+  .consult-booking-card {
+    padding: 21px;
   }
 
-
-  .consultation-preparation-item {
-    grid-template-columns:
-      32px
-      minmax(0, 1fr);
-
-    gap: 12px;
-
-    min-height: 70px;
+  .consult-info-card h2 {
+    font-size: 32px;
   }
 
-
-  .consultation-preparation-item p {
-    font-size: 9.5px;
+  .consult-cta-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 15px;
+    text-align: center;
   }
 
-
-  /* CTA */
-
-  .consultation-cta {
-    padding:
-      75px 0 40px;
+  .consult-cta-visual {
+    display: none;
   }
 
-
-  .consultation-cta h2 {
-    font-size:
-      clamp(47px, 12vw, 60px);
-  }
-
-
-  .consultation-cta-inner > p {
-    font-size: 10px;
-  }
-
-
-  .consultation-contact-details {
-    flex-direction: column;
-
-    gap: 20px;
-
-    width: 100%;
-
-    margin-top: 32px;
-  }
-
-
-  .consultation-contact-details > div {
-    min-width: 0;
-  }
-
-
-  .consultation-cta-actions {
-    flex-direction: column;
-
-    width: 100%;
-  }
-
-
-  .consultation-primary-button,
-  .consultation-secondary-button {
-    width: 100%;
-  }
-
-
-  .consultation-cta-bottom {
-    margin-top: 48px;
-
-    gap: 8px;
-
-    font-size: 6.5px;
+  .consult-call-button {
+    grid-column: auto;
+    justify-self: center;
   }
 }
 
-
-/* =========================================================
+/* ==========================================
    SMALL MOBILE
-========================================================= */
+========================================== */
 
-@media (max-width: 420px) {
-
-  .consultation-page .container {
-    width:
-      calc(100% - 28px);
+@media (max-width: 480px) {
+  .consult-container {
+    width: calc(100% - 30px);
   }
 
+  .consult-hero {
+    min-height: 235px;
+  }
 
-  .consultation-hero h1 {
+  .consult-hero h1 {
     font-size: 42px;
   }
 
-
-  .consultation-sidebar h2 {
-    font-size: 39px;
+  .consult-hero-content > p {
+    font-size: 12px;
   }
 
-
-  .consultation-step-content h3 {
-    font-size: 19px;
+  .consult-feature {
+    gap: 8px;
+    padding: 5px;
   }
 
-
-  .consultation-step-content p {
-    font-size: 9px;
+  .consult-feature > svg {
+    width: 27px;
+    height: 27px;
   }
 
-
-  .consultation-preparation-heading h2 {
-    font-size: 40px;
+  .consult-feature strong {
+    font-size: 12px;
   }
 
-
-  .consultation-cta h2 {
-    font-size: 40px;
+  .consult-feature span {
+    font-size: 11px;
   }
 
+  .consult-info-card,
+  .consult-booking-card {
+    padding: 18px 14px;
+  }
 
-  .consultation-contact-details a {
-    font-size: 16px;
+  .consult-form-heading h2 {
+    font-size: 29px;
+  }
+
+  .consult-time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .consult-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .consult-mode-options {
+    gap: 6px;
+  }
+
+  .consult-mode-option {
+    font-size: 11px;
+  }
+
+  .consult-submit-button {
+    font-size: 12px;
+  }
+
+  .consult-cta {
+    padding: 29px 0;
+  }
+
+  .consult-cta-content h2 {
+    font-size: 32px;
+  }
+
+  .consult-call-button {
+    width: 100%;
   }
 }
 
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .consultation-page *,
-  .consultation-page *::before,
-  .consultation-page *::after {
+  .neem-consultation *,
+  .neem-consultation *::before,
+  .neem-consultation *::after {
     animation-duration: 0.01ms !important;
-
-    animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
   }
 }

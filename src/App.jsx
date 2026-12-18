@@ -6,7 +6,7 @@ import LegalAtmosphere from "./components/LegalAtmosphere/LegalAtmosphere";
 import Home from "./pages/Home/Home";
 import About from "./pages/About/About";
 import PracticeAreas from "./pages/PracticeAreas/PracticeAreas";
-import PracticeAreaDetails from "./pages/PracticeAreaDetails/PracticeAreaDetails";
+
 import Attorneys from "./pages/Attorneys/Attorneys";
 import AttorneyProfile from "./pages/AttorneyProfile/AttorneyProfile";
 import FAQ from "./pages/FAQ/FAQ";
@@ -27,7 +27,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/practice-areas" element={<PracticeAreas />} />
-        <Route path="/practice-areas/:slug" element={<PracticeAreaDetails />} />
+      
         <Route path="/attorneys" element={<Attorneys />} />
         <Route path="/attorneys/:id" element={<AttorneyProfile />} />
         <Route path="/faq" element={<FAQ />} />

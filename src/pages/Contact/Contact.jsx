@@ -1,460 +1,475 @@
+
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import {
+  Scale,
+  Phone,
+  Mail,
+  MapPin,
+  Clock3,
+  User,
+  BriefcaseBusiness,
+  MessageCircle,
+  Send,
+  CalendarDays,
+  ShieldCheck,
+  Users,
+  Gavel,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 import "./Contact.css";
 
-export default function Contact() {
-  const handleSubmit = (e) => {
-    e.preventDefault();
+const legalMatters = [
+  "Civil & Criminal Litigation",
+  "Property Law & Property Disputes",
+  "Family & Matrimonial Matters",
+  "Divorce & Family Counselling",
+  "Legal Drafting & Documentation",
+  "Property Document Verification",
+  "Consumer Disputes",
+  "Corporate Agreements",
+  "Company Incorporation",
+  "Mediation & Conciliation",
+  "Other Legal Matter",
+];
 
-    alert(
-      "Thank you. Please contact the office directly to complete your enquiry."
+const trustItems = [
+  {
+    icon: Scale,
+    title: "Professional",
+    subtitle: "Legal Guidance",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Confidential",
+    subtitle: "Consultation",
+  },
+  {
+    icon: Users,
+    title: "Client Focused",
+    subtitle: "Approach",
+  },
+  {
+    icon: Gavel,
+    title: "Comprehensive",
+    subtitle: "Legal Services",
+  },
+];
+
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    legalMatter: "",
+    message: "",
+  });
+
+  const [formStatus, setFormStatus] = useState({
+    type: "",
+    message: "",
+  });
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    if (formStatus.message) {
+      setFormStatus({ type: "", message: "" });
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const phonePattern = /^[0-9+\s()-]{10,16}$/;
+
+    if (!phonePattern.test(formData.phone.trim())) {
+      setFormStatus({
+        type: "error",
+        message: "Please enter a valid phone number.",
+      });
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      `Website Enquiry: ${formData.legalMatter}`
     );
+
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Phone: ${formData.phone}\n` +
+      `Email: ${formData.email}\n` +
+      `Legal Matter: ${formData.legalMatter}\n\n` +
+      `Message:\n${formData.message}`
+    );
+
+    const mailtoLink =
+      `mailto:attorneyshobha@gmail.com?subject=${subject}&body=${body}`;
+
+    window.location.href = mailtoLink;
+
+    setFormStatus({
+      type: "success",
+      message:
+        "Your email application is opening with your enquiry details. Please send the email to complete your enquiry.",
+    });
   };
 
   return (
-    <main className="contact-page">
+    <main className="neem-contact">
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
+      {/* HERO */}
       <section className="contact-hero">
-        <div className="contact-hero-decoration" aria-hidden="true">
-          <span className="contact-ring contact-ring-one" />
-          <span className="contact-ring contact-ring-two" />
-          <span className="contact-cross contact-cross-one" />
-          <span className="contact-cross contact-cross-two" />
-        </div>
+        <div className="contact-hero-bg" />
+        <div className="contact-hero-overlay" />
 
-        <div className="container contact-hero-inner">
+        <div className="contact-container contact-hero-inner">
           <motion.div
             className="contact-hero-content"
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              ease: "easeOut",
-            }}
+            transition={{ duration: 0.7 }}
           >
-            <div className="contact-eyebrow">
-              <span />
-              <p>Contact · Bengaluru, Karnataka</p>
-            </div>
+            <span className="contact-eyebrow">
+              <i />
+              CONTACT US
+            </span>
 
             <h1>
-              Contact
-              <br />
-              <em>NEEM LEGAL.</em>
+              Get in <em>Touch</em>
             </h1>
 
-            <p className="contact-hero-description">
-              To discuss a legal matter, please contact the office and
-              provide a brief description of the matter and relevant
-              documents, where appropriate.
+            <p>
+              Reach out to discuss your legal concerns and
+              receive professional guidance.
             </p>
 
-            <div className="contact-hero-meta">
-              <span>ADV. SHOBHA.H.K</span>
-              <i />
-              <span>NEEM LEGAL</span>
-              <i />
-              <span>BENGALURU</span>
+            <div className="contact-hero-detail">
+              <Scale size={19} />
+              <span>NEEM LEGAL · Bengaluru</span>
             </div>
           </motion.div>
 
-          <motion.div
-            className="contact-hero-mark"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.15,
-            }}
-          >
-            <div className="contact-seal">
-              <span>NL</span>
-            </div>
-
-            <small>LEGAL</small>
-            <small>COUNSEL</small>
-          </motion.div>
-        </div>
-
-        <div className="contact-hero-bottom">
-          <span>NEEM LEGAL</span>
-          <span>LEGAL CONSULTATION</span>
-          <span>01 / CONTACT</span>
+          <div className="contact-hero-symbol" aria-hidden="true">
+            <Scale size={125} strokeWidth={0.8} />
+          </div>
         </div>
       </section>
 
+      {/* CONTACT DETAILS AND FORM */}
+      <section className="contact-main">
+        <div className="contact-container contact-grid">
 
-      {/* =====================================================
-          OFFICE DETAILS
-      ===================================================== */}
-
-      <section className="contact-intro">
-        <div className="container contact-intro-grid">
-
-          <motion.div
-            className="contact-intro-heading"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+          {/* CONTACT INFORMATION */}
+          <motion.aside
+            className="contact-info-card"
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="contact-section-label">
-              <span />
-              <p>Office Details</p>
-            </div>
+            <span className="contact-section-kicker">
+              WE ARE HERE TO HELP
+            </span>
 
-            <h2>
-              Adv. SHOBHA.H.K
-              <br />
-              <em>NEEM LEGAL</em>
-            </h2>
+            <h2>Contact <em>Information</em></h2>
 
-            <p className="contact-office-description">
-              For legal consultation and assistance, please contact
-              the office directly using the details provided.
+            <p className="contact-info-intro">
+              Get in touch with NEEM LEGAL for legal
+              consultation and assistance.
             </p>
-          </motion.div>
 
+            <div className="contact-info-list">
 
+              <a href="tel:9886112141" className="contact-info-item">
+                <span className="contact-info-icon">
+                  <Phone size={22} />
+                </span>
+
+                <span className="contact-info-text">
+                  <strong>Phone</strong>
+                  <span>9886112141</span>
+                </span>
+              </a>
+
+              <a
+                href="mailto:attorneyshobha@gmail.com"
+                className="contact-info-item"
+              >
+                <span className="contact-info-icon">
+                  <Mail size={22} />
+                </span>
+
+                <span className="contact-info-text">
+                  <strong>Email</strong>
+                  <span>attorneyshobha@gmail.com</span>
+                </span>
+              </a>
+
+              <div className="contact-info-item">
+                <span className="contact-info-icon">
+                  <MapPin size={23} />
+                </span>
+
+                <span className="contact-info-text">
+                  <strong>Office Address</strong>
+                  <span>
+                    No. 24, A.S.V.N.V. Bhavan,
+                    Mezzanine Floor, K.G. Road,
+                    Bengaluru, Karnataka 560009, India.
+                  </span>
+                </span>
+              </div>
+
+              <div className="contact-info-item">
+                <span className="contact-info-icon">
+                  <Clock3 size={22} />
+                </span>
+
+                <span className="contact-info-text">
+                  <strong>Consultation</strong>
+                  <span>
+                    Contact us to arrange a consultation
+                    at a convenient time.
+                  </span>
+                </span>
+              </div>
+
+            </div>
+
+            <div className="contact-info-footer">
+              <Scale size={18} />
+              <span>NEEM LEGAL · Professional Legal Assistance</span>
+            </div>
+          </motion.aside>
+
+          {/* ENQUIRY FORM */}
           <motion.div
-            className="contact-details-card"
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.6,
-              delay: 0.08,
-            }}
+            className="contact-form-card"
+            initial={{ opacity: 0, x: 25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-
-            <div className="contact-detail">
-              <div className="contact-detail-label">
-                <span>01</span>
-                <small>OFFICE</small>
-              </div>
-
-              <div className="contact-detail-value">
-                <strong>Bengaluru, Karnataka</strong>
-              </div>
-            </div>
-
-
-            <div className="contact-detail">
-              <div className="contact-detail-label">
-                <span>02</span>
-                <small>PHONE</small>
-              </div>
-
-              <div className="contact-detail-value">
-                <a href="tel:+919886112141">
-                  9886112141
-                </a>
-              </div>
-            </div>
-
-
-            <div className="contact-detail">
-              <div className="contact-detail-label">
-                <span>03</span>
-                <small>EMAIL</small>
-              </div>
-
-              <div className="contact-detail-value">
-                <a href="mailto:attorneyshobha@gmail.com">
-                  attorneyshobha@gmail.com
-                </a>
-              </div>
-            </div>
-
-
-            <div className="contact-detail">
-              <div className="contact-detail-label">
-                <span>04</span>
-                <small>WEBSITE</small>
-              </div>
-
-              <div className="contact-detail-value">
-                <span>www.neemlegal.com</span>
-              </div>
-            </div>
-
-          </motion.div>
-
-        </div>
-      </section>
-
-
-      {/* =====================================================
-          CONSULTATION FORM
-      ===================================================== */}
-
-      <section className="contact-form-section">
-        <div className="container">
-
-          <motion.div
-            className="contact-form-wrap"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.65 }}
-          >
-
-            <div className="contact-form-intro">
-
-              <div className="contact-section-label">
+            <div className="contact-form-heading">
+              <div className="contact-form-ornament">
                 <span />
-                <p>Consultation Enquiry</p>
+                <Scale size={31} />
+                <span />
               </div>
 
-              <h2>
-                Share a brief
-                <br />
-                <em>description of your matter.</em>
-              </h2>
+              <span className="contact-section-kicker">
+                SEND US A MESSAGE
+              </span>
+
+              <h2>Send Us an Enquiry</h2>
 
               <p>
-                Please provide a concise description of your legal
-                matter and the relevant information. Documents may be
-                shared where appropriate.
+                Share your details and we will get in touch
+                with you shortly.
               </p>
-
-              <div className="contact-form-note">
-                <span>✦</span>
-
-                <div>
-                  <strong>Clear information helps.</strong>
-                  <small>
-                    Please provide relevant facts and documents where
-                    appropriate.
-                  </small>
-                </div>
-              </div>
-
             </div>
 
-
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-            >
-
-              <div className="contact-form-top">
-                <span>ENQUIRY FORM</span>
-                <small>NEEM LEGAL</small>
-              </div>
-
+            <form className="contact-form" onSubmit={handleSubmit}>
 
               <div className="contact-form-row">
-
-                <label>
-                  <span>Your Name</span>
+                <label className="contact-field">
+                  <span className="contact-field-icon">
+                    <User size={19} />
+                  </span>
 
                   <input
                     type="text"
                     name="name"
-                    placeholder="Enter your name"
+                    placeholder="Your Name *"
+                    value={formData.name}
+                    onChange={handleChange}
+                    autoComplete="name"
                     required
+                    maxLength={100}
                   />
                 </label>
 
-
-                <label>
-                  <span>Email Address</span>
+                <label className="contact-field">
+                  <span className="contact-field-icon">
+                    <Phone size={19} />
+                  </span>
 
                   <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number *"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    autoComplete="tel"
                     required
+                    maxLength={16}
                   />
                 </label>
-
               </div>
 
-
-              <label>
-                <span>Phone Number</span>
+              <label className="contact-field">
+                <span className="contact-field-icon">
+                  <Mail size={20} />
+                </span>
 
                 <input
-                  type="tel"
-                  name="phone"
-                  placeholder="Enter your phone number"
+                  type="email"
+                  name="email"
+                  placeholder="Email Address *"
+                  value={formData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  required
+                  maxLength={150}
                 />
               </label>
 
+              <label className="contact-field">
+                <span className="contact-field-icon">
+                  <BriefcaseBusiness size={19} />
+                </span>
 
-              <label>
-                <span>Brief Description of the Matter</span>
+                <select
+                  name="legalMatter"
+                  value={formData.legalMatter}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="" disabled>
+                    Type of Legal Matter *
+                  </option>
+
+                  {legalMatters.map((matter) => (
+                    <option key={matter} value={matter}>
+                      {matter}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="contact-field contact-message-field">
+                <span className="contact-field-icon">
+                  <MessageCircle size={20} />
+                </span>
 
                 <textarea
                   name="message"
-                  placeholder="Please briefly describe your legal matter..."
-                  rows="7"
+                  placeholder="Your Message / Brief Description *"
+                  value={formData.message}
+                  onChange={handleChange}
                   required
+                  maxLength={3000}
+                  rows={5}
                 />
               </label>
 
-
-              <div className="contact-form-footer">
-
-                <small>
-                  Please do not include highly confidential information
-                  in this initial enquiry.
-                </small>
-
-                <button
-                  type="submit"
-                  className="contact-submit"
+              {formStatus.message && (
+                <div
+                  className={`contact-form-status ${formStatus.type}`}
+                  role="status"
                 >
-                  <span>Send Enquiry</span>
-                  <b>↗</b>
-                </button>
+                  {formStatus.type === "success" ? (
+                    <CheckCircle2 size={17} />
+                  ) : (
+                    <MessageCircle size={17} />
+                  )}
 
-              </div>
+                  <span>{formStatus.message}</span>
+                </div>
+              )}
 
+              <button type="submit" className="contact-submit-button">
+                Submit Enquiry
+                <Send size={18} />
+              </button>
+
+              <p className="contact-form-privacy">
+                <ShieldCheck size={15} />
+                Please avoid sharing highly sensitive personal
+                or confidential case information in this form.
+              </p>
             </form>
-
           </motion.div>
-
         </div>
       </section>
 
+      {/* TRUST HIGHLIGHTS */}
+      <section className="contact-trust">
+        <div className="contact-container contact-trust-grid">
+          {trustItems.map((item) => {
+            const Icon = item.icon;
 
-      {/* =====================================================
-          CLIENT INFORMATION
-      ===================================================== */}
+            return (
+              <div className="contact-trust-item" key={item.title}>
+                <Icon size={31} strokeWidth={1.5} />
 
-      <section className="contact-information">
-        <div className="container contact-information-grid">
+                <strong>{item.title}</strong>
+                <span>{item.subtitle}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-          <div>
-            <div className="contact-section-label">
-              <span />
-              <p>Before Consultation</p>
+      {/* DIRECT CONSULTATION CTA */}
+      <section className="contact-cta">
+        <div className="contact-cta-bg" />
+        <div className="contact-cta-overlay" />
+
+        <div className="contact-container contact-cta-inner">
+
+          <div className="contact-cta-visual">
+            <div className="contact-cta-icon">
+              <Scale size={76} strokeWidth={0.9} />
             </div>
+          </div>
+
+          <div className="contact-cta-content">
+            <span className="contact-cta-kicker">
+              PERSONAL LEGAL ASSISTANCE
+            </span>
 
             <h2>
-              Information that
-              <br />
-              <em>may be useful.</em>
+              Prefer a <em>Direct Consultation?</em>
             </h2>
-          </div>
 
+            <p>
+              Call us or send an enquiry to discuss your
+              legal matter in detail.
+            </p>
 
-          <div className="contact-information-list">
+            <div className="contact-cta-actions">
+              <a
+                href="tel:9886112141"
+                className="contact-call-button"
+              >
+                <Phone size={18} />
+                Call 9886112141
+              </a>
 
-            <div className="contact-information-item">
-              <span>01</span>
-
-              <div>
-                <strong>Brief description</strong>
-                <p>
-                  A brief description of the legal matter and the
-                  assistance required.
-                </p>
-              </div>
+              <Link
+                to="/contact"
+                className="contact-book-button"
+              >
+                <CalendarDays size={18} />
+                Book a Consultation
+                <ArrowRight size={17} />
+              </Link>
             </div>
-
-
-            <div className="contact-information-item">
-              <span>02</span>
-
-              <div>
-                <strong>Important dates</strong>
-                <p>
-                  Relevant dates or deadlines connected with the
-                  matter, where applicable.
-                </p>
-              </div>
-            </div>
-
-
-            <div className="contact-information-item">
-              <span>03</span>
-
-              <div>
-                <strong>Relevant documents</strong>
-                <p>
-                  Documents, notices, agreements or other records
-                  relevant to the matter, where appropriate.
-                </p>
-              </div>
-            </div>
-
-
-            <div className="contact-information-item">
-              <span>04</span>
-
-              <div>
-                <strong>Previous proceedings</strong>
-                <p>
-                  Details of any previous legal proceedings or
-                  related matters, if applicable.
-                </p>
-              </div>
-            </div>
-
           </div>
-
-        </div>
-      </section>
-
-
-      {/* =====================================================
-          FINAL CTA
-      ===================================================== */}
-
-      <section className="contact-cta">
-
-        <div
-          className="contact-cta-decoration"
-          aria-hidden="true"
-        >
-          <span />
-          <span />
-        </div>
-
-        <div className="container contact-cta-inner">
-
-          <div className="contact-light-label">
-            <span />
-            <p>NEEM LEGAL</p>
-            <span />
-          </div>
-
-          <h2>
-            Need to discuss
-            
-            <em> a legal matter?</em>
-          </h2>
-
-          <p>
-            Contact the office in Bengaluru to discuss your legal
-            matter and the assistance required.
-          </p>
-
-          <a
-            className="contact-cta-button"
-            href="tel:+919886112141"
-          >
-            <span>Call 9886112141</span>
-            <b>↗</b>
-          </a>
-
-          <div className="contact-cta-bottom">
-            <span>ADV. SHOBHA.H.K</span>
-            <i />
-            <span>BENGALURU, KARNATAKA</span>
-            <i />
-            <span>NEEM LEGAL</span>
-          </div>
-
         </div>
       </section>
 
     </main>
   );
-}
+};
+
+export default Contact;

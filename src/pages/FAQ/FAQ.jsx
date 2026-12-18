@@ -1,324 +1,319 @@
-import { useState } from "react";
+
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  Scale,
+  Plus,
+  Minus,
+  Phone,
+  Mail,
+  MapPin,
+  ArrowRight,
+  CalendarDays,
+  MessageCircle,
+  Gavel,
+  FileText,
+  Clock3,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import "./FAQ.css";
 
-const q = [
-  [
-    "01",
-    "What information should I provide for a consultation?",
-    "A brief description of the matter, important dates, names of persons or entities involved, relevant agreements or documents, previous notices, court case details and the specific assistance required can help in understanding the matter.",
-  ],
-
-  [
-    "02",
-    "What documents may be required?",
-    "Depending on the matter, clients may be requested to provide identity and address documents, property documents, sale deeds, tax receipts, Khata documents, RTC/revenue records, Encumbrance Certificate, court orders, notices, agreements, contracts, bank documents, company documents or family/succession documents.",
-  ],
-
-  [
-    "03",
-    "Do you handle property title verification?",
-    "Yes. The stated practice includes property title verification and examination of ownership, title flow, encumbrances, revenue records and supporting property documents.",
-  ],
-
-  [
-    "04",
-    "What legal documents can be drafted?",
-    "The stated services include sale deeds, agreements to sell, gift deeds, partition deeds, release deeds, settlement deeds, rectification deeds, confirmation deeds, MoUs, JDAs, powers of attorney, lease/rent agreements, construction agreements, affidavits, undertakings, declarations, legal notices and replies.",
-  ],
-
-  [
-    "05",
-    "Does website information constitute legal advice?",
-    "No. The website information is for general informational purposes and does not constitute legal advice or create an advocate-client relationship. A professional legal consultation should be obtained based on the specific facts and circumstances of each matter.",
-  ],
+const faqData = [
+  {
+    question: "What types of legal services do you offer?",
+    answer:
+      "NEEM LEGAL offers legal assistance in civil and criminal litigation, property law and disputes, family and matrimonial matters, legal drafting and documentation, consumer disputes, corporate agreements, company incorporation, mediation and conciliation.",
+  },
+  {
+    question: "How can I book a consultation?",
+    answer:
+      "You can contact NEEM LEGAL by phone or email, or submit an enquiry through the Contact page. Our office will help you with the next steps for arranging a consultation.",
+  },
+  {
+    question: "Do I need to bring any documents for the first consultation?",
+    answer:
+      "If available, bring documents related to your legal matter, such as notices, agreements, property papers, court documents or relevant correspondence. The documents required will depend on the nature of your concern.",
+  },
+  {
+    question: "Can you represent me in court proceedings?",
+    answer:
+      "Legal representation may be available for matters within the advocate's area of practice and subject to case assessment, applicable law and professional requirements. Please contact us to discuss the details of your matter.",
+  },
+  {
+    question: "How are your legal fees determined?",
+    answer:
+      "Fees depend on the nature, complexity and requirements of the matter, as well as the professional work involved. The applicable fee structure can be discussed during your initial enquiry or consultation.",
+  },
+  {
+    question: "Do you handle both individual and business legal matters?",
+    answer:
+      "Yes. Services include individual legal matters such as property and family disputes, as well as business related requirements such as corporate agreements, legal documentation and incorporation of legal entities.",
+  },
+  {
+    question: "Where is your office located?",
+    answer:
+      "NEEM LEGAL is located at No. 24, A.S.V.N.V. Bhavan, Mezzanine Floor, K.G. Road, Bengaluru, Karnataka 560009, India.",
+  },
+  {
+    question: "Do you assist with property document verification?",
+    answer:
+      "Yes. Services include property document verification, legal opinions, drafting and vetting of property documents, and assistance with relevant deeds and agreements.",
+  },
+  {
+    question: "Do you provide mediation and conciliation services?",
+    answer:
+      "NEEM LEGAL offers mediation and conciliation services to assist parties in exploring appropriate ways to resolve disputes. The suitability of these processes depends on the circumstances and nature of the matter.",
+  },
 ];
 
-export default function FAQ() {
-  const [open, setOpen] = useState(0);
+const FAQ = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const toggleFAQ = (index) => {
-    setOpen(open === index ? -1 : index);
+    setActiveIndex((current) => (current === index ? null : index));
   };
 
   return (
-    <main className="faq-page">
+    <main className="neem-faq">
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
+      {/* HERO SECTION */}
       <section className="faq-hero">
+        <div className="faq-hero-bg" />
+        <div className="faq-hero-overlay" />
 
-        <div className="faq-hero-detail">
-          <span />
-          <span />
-          <span />
-        </div>
-
-        <div className="container faq-hero-inner">
-
+        <div className="faq-container faq-hero-inner">
           <motion.div
             className="faq-hero-content"
-            initial={{
-              opacity: 0,
-              y: 25,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: "easeOut",
-            }}
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
           >
+            <span className="faq-eyebrow">
+              <i />
+              FREQUENTLY ASKED QUESTIONS
+            </span>
 
-            <div className="faq-kicker">
-              <span />
-              <p>Frequently Asked Questions</p>
-            </div>
-
-            <h1>
-              Clear answers to
-              <br />
-              <em>common questions.</em>
-            </h1>
+            <h1>FAQs</h1>
 
             <p>
-              Information about consultations, documents and the
-              legal services provided by NEEM LEGAL.
+              Find answers to common questions about our legal
+              services, consultation process and professional
+              assistance.
             </p>
-
-            <div className="faq-hero-meta">
-              <span>NEEM LEGAL</span>
-              <i />
-              <span>BENGALURU · KARNATAKA</span>
-            </div>
-
           </motion.div>
 
+          <div className="faq-hero-decoration" aria-hidden="true">
+            <Scale size={115} strokeWidth={0.8} />
+            <span>NEEM LEGAL</span>
+          </div>
         </div>
-
       </section>
 
+      {/* FAQ CONTENT */}
+      <section className="faq-main">
+        <div className="faq-container faq-layout">
 
-      {/* =====================================================
-          FAQ LIST
-      ===================================================== */}
-
-      <section className="faq-list-section">
-
-        <div className="container faq-list-container">
-
-          <div className="faq-list-intro">
-
-            <div className="faq-section-label">
-              <span />
-              <p>Questions & Answers</p>
-            </div>
-
-            <p>
-              The following information is provided for general
-              guidance. Each legal matter depends on its specific
-              facts and circumstances.
-            </p>
-
-          </div>
-
-
-          <div className="faq-list">
-
-            {q.map(([number, question, answer], index) => {
-
-              const isOpen = open === index;
-
-              return (
-                <motion.div
-                  className={`faq-item ${
-                    isOpen ? "active" : ""
-                  }`}
-                  key={number}
-                  initial={{
-                    opacity: 0,
-                    y: 15,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.1,
-                  }}
-                  transition={{
-                    duration: 0.4,
-                    delay: index * 0.04,
-                  }}
-                >
-
-                  <button
-                    type="button"
-                    onClick={() => toggleFAQ(index)}
-                    aria-expanded={isOpen}
-                    className="faq-question"
-                  >
-
-                    <span className="faq-number">
-                      {number}
-                    </span>
-
-                    <strong>
-                      {question}
-                    </strong>
-
-                    <b
-                      className={`faq-toggle ${
-                        isOpen ? "open" : ""
-                      }`}
-                    >
-                      {isOpen ? "−" : "+"}
-                    </b>
-
-                  </button>
-
-
-                  <AnimatePresence initial={false}>
-
-                    {isOpen && (
-                      <motion.div
-                        className="faq-answer"
-                        initial={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        transition={{
-                          duration: 0.3,
-                          ease: "easeOut",
-                        }}
-                      >
-
-                        <div className="faq-answer-inner">
-
-                          <span />
-
-                          <p>
-                            {answer}
-                          </p>
-
-                        </div>
-
-                      </motion.div>
-                    )}
-
-                  </AnimatePresence>
-
-                </motion.div>
-              );
-            })}
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          CTA
-      ===================================================== */}
-
-      <section className="faq-cta">
-
-        <div className="container faq-cta-inner">
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
+          {/* CONTACT CARD */}
+          <motion.aside
+            className="faq-contact-card"
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-
-            <div className="faq-cta-label">
-
-              <span />
-
-              <p>Still Have Questions?</p>
-
-              <span />
-
+            <div className="faq-contact-watermark">
+              <MessageCircle size={95} />
             </div>
+
+            <span className="faq-contact-label">NEED ASSISTANCE?</span>
 
             <h2>
-              Discuss your
-              <br />
-              <em>matter directly.</em>
+              Have a
+              <em> Question?</em>
+            </h2>
+
+            <p className="faq-contact-description">
+              Can't find the answer you're looking for?
+              Get in touch with us for professional guidance
+              regarding your legal concerns.
+            </p>
+
+            <Link to="/contact" className="faq-contact-button">
+              Contact Us
+              <ArrowRight size={18} />
+            </Link>
+
+            <div className="faq-contact-divider" />
+
+            <div className="faq-contact-details">
+              <a href="tel:9886112141" className="faq-contact-item">
+                <span className="faq-contact-icon">
+                  <Phone size={19} />
+                </span>
+                <span>9886112141</span>
+              </a>
+
+              <a
+                href="mailto:attorneyshobha@gmail.com"
+                className="faq-contact-item"
+              >
+                <span className="faq-contact-icon">
+                  <Mail size={19} />
+                </span>
+                <span>attorneyshobha@gmail.com</span>
+              </a>
+
+              <div className="faq-contact-item">
+                <span className="faq-contact-icon">
+                  <MapPin size={20} />
+                </span>
+                <span>Bengaluru, Karnataka</span>
+              </div>
+            </div>
+
+            <div className="faq-contact-hours">
+              <Clock3 size={16} />
+              <span>Contact us to arrange a consultation.</span>
+            </div>
+          </motion.aside>
+
+          {/* QUESTIONS */}
+          <div className="faq-questions">
+
+            <div className="faq-heading">
+              <div className="faq-heading-ornament">
+                <span />
+                <Scale size={27} />
+                <span />
+              </div>
+
+              <span className="faq-section-kicker">
+                HOW CAN WE HELP?
+              </span>
+
+              <h2>Common Questions</h2>
+
+              <p>
+                Answers to frequently asked questions about
+                our legal services.
+              </p>
+            </div>
+
+            <div className="faq-accordion">
+              {faqData.map((faq, index) => {
+                const isOpen = activeIndex === index;
+
+                return (
+                  <motion.div
+                    className={`faq-item ${isOpen ? "is-open" : ""}`}
+                    key={faq.question}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: Math.min(index * 0.035, 0.2),
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="faq-question"
+                      onClick={() => toggleFAQ(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
+                    >
+                      <span className="faq-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="faq-question-text">
+                        {faq.question}
+                      </span>
+
+                      <span className="faq-toggle-icon">
+                        {isOpen ? (
+                          <Minus size={18} />
+                        ) : (
+                          <Plus size={18} />
+                        )}
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={`faq-answer-${index}`}
+                          className="faq-answer-wrapper"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.3,
+                            ease: "easeInOut",
+                          }}
+                        >
+                          <div className="faq-answer">
+                            <p>{faq.answer}</p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="faq-bottom-note">
+              <Gavel size={18} />
+              <p>
+                Every legal matter is different. Contact us to
+                discuss your particular circumstances.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONSULTATION CTA */}
+      <section className="faq-cta">
+        <div className="faq-cta-bg" />
+        <div className="faq-cta-overlay" />
+
+        <div className="faq-container faq-cta-inner">
+          <div className="faq-cta-visual">
+            <div className="faq-cta-visual-icon">
+              <Gavel size={65} strokeWidth={1} />
+            </div>
+            <div className="faq-cta-visual-line" />
+            <span>NEEM LEGAL</span>
+          </div>
+
+          <div className="faq-cta-content">
+            <span className="faq-cta-kicker">
+              WE ARE HERE TO HELP
+            </span>
+
+            <h2>
+              Still Have a
+              <em> Question?</em>
             </h2>
 
             <p>
-              To discuss a legal matter, please contact the office
-              and provide a brief description of the matter and
-              relevant documents, where appropriate.
+              Reach out to our team for professional legal
+              guidance and assistance.
             </p>
-
-            <div className="faq-cta-actions">
-
-              <Link
-                to="/consultation"
-                className="faq-primary-button"
-              >
-                <span>Begin Consultation</span>
-                <b>↗</b>
-              </Link>
-
-              <Link
-                to="/contact"
-                className="faq-secondary-button"
-              >
-                <span>Contact Office</span>
-                <b>↗</b>
-              </Link>
-
-            </div>
-
-          </motion.div>
-
-
-          <div className="faq-cta-bottom">
-
-            <span>ADV. SHOBHA.H.K</span>
-
-            <i />
-
-            <span>NEEM LEGAL</span>
-
-            <i />
-
-            <span>BENGALURU · KARNATAKA</span>
-
           </div>
 
+          <Link to="/contact" className="faq-cta-button">
+            <CalendarDays size={18} />
+            Book a Consultation
+            <ArrowRight size={18} />
+          </Link>
         </div>
-
       </section>
 
     </main>
   );
-}
+};
+
+export default FAQ;

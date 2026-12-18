@@ -1,483 +1,468 @@
+
+import React from "react";
 import { motion } from "framer-motion";
+import {
+  Scale,
+  GraduationCap,
+  ShieldCheck,
+  Target,
+  Users,
+  FileText,
+  Home,
+  Handshake,
+  Gavel,
+  BriefcaseBusiness,
+  ArrowRight,
+  Award,
+  Phone,
+  CheckCircle2,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-import "./Page.css";
+import "./About.css";
+
+const legalServices = [
+  { icon: Scale, title: "Civil Matters" },
+  { icon: Users, title: "Family Law" },
+  { icon: Home, title: "Property & Real Estate" },
+  { icon: FileText, title: "Documentation & Drafting" },
+  { icon: Handshake, title: "Agreements & Legal Notices" },
+  { icon: Gavel, title: "Other Legal Services" },
+];
 
 const values = [
-  [
-    "01",
-    "Careful Examination",
-    "Careful examination of facts and documents before considering the appropriate legal position.",
-  ],
-  [
-    "02",
-    "Legal Research",
-    "Relevant legal provisions, issues and available legal considerations are researched and analysed.",
-  ],
-  [
-    "03",
-    "Clear Drafting",
-    "Legal documents, notices and other required documents are prepared in a clear and structured manner.",
-  ],
-  [
-    "04",
-    "Property Scrutiny",
-    "Property titles and relevant documents are reviewed to identify potential legal issues.",
-  ],
-  [
-    "05",
-    "Issue Identification",
-    "Potential legal issues are identified from the facts, documents and circumstances of the matter.",
-  ],
-  [
-    "06",
-    "Practical Solutions",
-    "The objective is to identify practical and legally appropriate options according to the matter.",
-  ],
-  [
-    "07",
-    "Professional Communication",
-    "Clients are kept informed about relevant legal considerations and available options.",
-  ],
-  [
-    "08",
-    "Confidentiality",
-    "Client information and legal matters are handled with appropriate confidentiality.",
-  ],
+  {
+    icon: Target,
+    title: "Client Focused",
+    description:
+      "Understanding individual concerns and providing appropriate legal guidance.",
+  },
+  {
+    icon: Scale,
+    title: "Ethical Practice",
+    description:
+      "A professional approach guided by integrity, responsibility and legal discipline.",
+  },
+  {
+    icon: Users,
+    title: "Personal Attention",
+    description:
+      "Careful consideration of each matter with clear and respectful communication.",
+  },
 ];
 
-const approach = [
-  [
-    "01",
-    "Understand",
-    "Understanding the facts, documents and legal concerns presented by the client.",
-  ],
-  [
-    "02",
-    "Examine",
-    "Reviewing relevant documents, records and available information.",
-  ],
-  [
-    "03",
-    "Analyse",
-    "Analysing applicable legal provisions and potential legal issues.",
-  ],
-  [
-    "04",
-    "Advise",
-    "Explaining available legal options and relevant considerations.",
-  ],
+const galleryImages = [
+  {
+    src: "/images/office-interior.png",
+    alt: "NEEM LEGAL office entrance and reception",
+    title: "Our Office",
+  },
+  {
+    src: "/images/office-interior-2.png",
+    alt: "NEEM LEGAL office workspace and professional records",
+    title: "Our Workspace",
+  },
+  {
+    src: "/images/office-awards.png",
+    alt: "Awards and professional recognition displayed at the office",
+    title: "Professional Recognition",
+  },
 ];
 
-export default function About() {
+const About = () => {
   return (
-    <main className="about-page">
+    <main className="neem-about-page">
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
+      {/* HERO */}
       <section className="about-hero">
+        <div className="about-hero-bg" />
 
-        <div className="about-hero-line" />
+        <div className="about-hero-overlay" />
 
-        <div className="container about-hero-inner">
-
+        <div className="about-hero-container">
           <motion.div
-            className="about-hero-main"
+            className="about-hero-content"
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              ease: "easeOut",
-            }}
+            transition={{ duration: 0.8 }}
           >
-
-            <div className="about-kicker dark">
-              <span />
-              <p>About NEEM LEGAL</p>
-            </div>
+            <span className="about-eyebrow">
+              <i />
+              ABOUT NEEM LEGAL
+            </span>
 
             <h1>
-              Professional legal
-              <br />
-              <em>assistance in Bengaluru.</em>
+              A Trusted Legal Practice
+              <span> Built on Experience</span>
             </h1>
 
-            <p className="about-hero-copy">
-              NEEM LEGAL is a legal practice focused on professional
-              legal assistance, legal documentation, property-related
-              legal scrutiny, litigation support and advisory services.
+            <p>
+              NEEM LEGAL is committed to providing professional,
+              practical and reliable legal assistance with a
+              client focused approach.
             </p>
 
             <div className="about-hero-meta">
-              <span>ADV. SHOBHA.H.K</span>
-              <i />
+              <span>
+                <Scale size={17} />
+                Professional Legal Guidance
+              </span>
+              <span>
+                <ShieldCheck size={17} />
+                Integrity & Commitment
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* OUR STORY */}
+      <section className="about-story section-ivory">
+        <div className="about-story-container">
+
+          <motion.div
+            className="about-story-image"
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+          >
+            <img
+              src="/images/office-interior-1.png"
+              alt="NEEM LEGAL office"
+              loading="lazy"
+            />
+
+            <div className="about-story-image-label">
               <span>NEEM LEGAL</span>
-              <i />
-              <span>BENGALURU</span>
+              <p>Our Professional Space</p>
             </div>
-
           </motion.div>
 
-
           <motion.div
-            className="about-hero-side"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.15,
-            }}
+            className="about-story-content"
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
           >
+            <span className="about-section-eyebrow">
+              THE PRACTICE
+            </span>
 
-            <div className="about-emblem">
-              <span>NL</span>
-            </div>
+            <h2>Our Story</h2>
 
-            <p>
-              Legal assistance
-              <br />
-              with clarity.
-            </p>
-
-          </motion.div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          THE PRACTICE
-      ===================================================== */}
-
-      <section className="about-story">
-
-        <div className="container">
-
-          <div className="about-story-grid">
-
-            <motion.div
-              className="about-story-media"
-              initial={{ opacity: 0, x: -25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{
-                once: true,
-                amount: 0.2,
-              }}
-              transition={{
-                duration: 0.65,
-              }}
-            >
-
-              <div className="about-story-image">
-
-                <img
-                  src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=88"
-                  alt="Legal documents and law office"
-                />
-
-                <div className="about-image-overlay" />
-
-                <div className="about-image-top">
-                  <span>NEEM LEGAL</span>
-                  <span>01</span>
-                </div>
-
-                <div className="about-image-bottom">
-                  <span>ADV. SHOBHA.H.K</span>
-                  <i />
-                  <span>BENGALURU</span>
-                </div>
-
-              </div>
-
-              <div className="about-image-caption">
-                <span />
-                <p>Professional Legal Practice</p>
-              </div>
-
-            </motion.div>
-
-
-            <motion.div
-              className="about-story-content"
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{
-                once: true,
-                amount: 0.2,
-              }}
-              transition={{
-                duration: 0.65,
-                delay: 0.08,
-              }}
-            >
-
-              <div className="about-kicker light">
-                <span />
-                <p>The Practice</p>
-              </div>
-
-              <h2>
-                Understanding the legal position
-                <br />
-                <em>before taking the next step.</em>
-              </h2>
-
-              <p>
-                Adv. SHOBHA.H.K is an Advocate practising in Bengaluru,
-                Karnataka, with professional interests in civil and
-                criminal matters, property and real estate law, legal
-                documentation, legal scrutiny, family matters,
-                commercial matters and litigation-related services.
-              </p>
-
-              <p>
-                The objective is to assist clients in understanding
-                their legal position and taking informed decisions
-                based on the facts and applicable law.
-              </p>
-
-              <div className="about-story-note">
-                <span />
-                <p>
-                  Facts · Documents · Applicable Law
-                </p>
-              </div>
-
-            </motion.div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          VALUES
-      ===================================================== */}
-
-      <section className="about-values">
-
-        <div className="container">
-
-          <div className="about-values-heading">
-
-            <div>
-
-              <div className="about-kicker dark">
-                <span />
-                <p>Our Approach</p>
-              </div>
-
-              <h2>
-                Careful. Clear.
-                <br />
-                <em>Practical.</em>
-              </h2>
-
-            </div>
-
-            <p>
-              The practice remains focused on facts, documents,
-              applicable law and clear communication with clients.
-            </p>
-
-          </div>
-
-
-          <div className="about-values-list">
-
-            {values.map(([number, title, text]) => (
-              <motion.div
-                className="about-value"
-                key={number}
-                initial={{
-                  opacity: 0,
-                  y: 18,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.45,
-                }}
-              >
-
-                <span className="about-value-number">
-                  {number}
-                </span>
-
-                <h3>{title}</h3>
-
-                <p>{text}</p>
-
-                <span className="about-value-arrow">
-                  ↗
-                </span>
-
-              </motion.div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          LEGAL APPROACH
-      ===================================================== */}
-
-      <section className="about-approach">
-
-        <div className="container about-approach-grid">
-
-          <motion.div
-            className="about-approach-content"
-            initial={{
-              opacity: 0,
-              y: 22,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
-          >
-
-            <div className="about-kicker light">
+            <div className="about-title-rule">
               <span />
-              <p>Legal Process</p>
+              <i />
+              <span />
             </div>
 
-            <h2>
-              Understand.
-              <br />
-              <em>Examine.</em>
-              <br />
-              Advise.
-            </h2>
-
             <p>
-              From the initial understanding of a matter to
-              documentation or further legal steps, the process
-              remains focused on the facts, relevant documents and
-              applicable law.
+              NEEM LEGAL is a Bengaluru based legal practice
+              led by Adv. Shobha H.K., dedicated to providing
+              professional legal services and practical guidance
+              across a range of legal matters.
             </p>
 
-            <Link
-              to="/practice-areas"
-              className="about-text-link"
-            >
-              <span>Explore Practice Areas</span>
-              <b>↗</b>
-            </Link>
+            <p>
+              With over 25 years of professional experience,
+              the practice emphasises careful attention,
+              clear communication and a responsible approach
+              to the legal concerns of individuals and families.
+            </p>
 
+            <p>
+              Our objective is to make legal assistance more
+              accessible through considered guidance, proper
+              documentation and attentive professional service.
+            </p>
+
+            <div className="about-story-points">
+              <div>
+                <CheckCircle2 size={18} />
+                <span>Professional Legal Guidance</span>
+              </div>
+              <div>
+                <CheckCircle2 size={18} />
+                <span>Practical and Client Focused Approach</span>
+              </div>
+            </div>
           </motion.div>
 
+        </div>
+      </section>
 
-          <div className="about-approach-panel">
+      {/* ADVOCATE PROFILE */}
+      <section className="about-advocate">
+        <div className="about-advocate-container">
 
-            {approach.map(([number, title, text], index) => (
-              <motion.div
-                className="about-approach-item"
-                key={number}
-                initial={{
-                  opacity: 0,
-                  x: 18,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.05,
-                }}
-              >
+          <motion.div
+            className="about-advocate-photo-wrap"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="about-advocate-photo">
+              <img
+                src="/adv-shobha.png"
+                alt="Advocate Shobha H.K."
+                loading="lazy"
+              />
+            </div>
 
-                <span>{number}</span>
+            <div className="about-experience-seal">
+              <span className="about-seal-top">YEARS OF</span>
+              <strong>25+</strong>
+              <span className="about-seal-bottom">EXPERIENCE</span>
+            </div>
+          </motion.div>
 
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
+          <motion.div
+            className="about-advocate-details"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="about-advocate-eyebrow">
+              <i />
+              MEET YOUR ADVOCATE
+            </span>
 
-              </motion.div>
-            ))}
+            <h2>Adv. Shobha H.K.</h2>
 
+            <div className="about-qualification">
+              B.Com., LL.B. <span /> Practicing Advocate
+            </div>
+
+            <p className="about-advocate-description">
+              Adv. Shobha H.K. brings over 25 years of
+              professional experience to her legal practice.
+              Her approach emphasises professional responsibility,
+              careful legal preparation and practical guidance
+              for clients navigating legal matters.
+            </p>
+
+            <p className="about-advocate-description">
+              With a commitment to attentive service and
+              clear communication, she works to help clients
+              understand their legal options and the processes
+              relevant to their matters.
+            </p>
+
+            <Link to="/contact" className="about-profile-link">
+              Contact for Consultation
+              <ArrowRight size={17} />
+            </Link>
+          </motion.div>
+
+          <div className="about-advocate-facts">
+            <div className="about-fact-item">
+              <GraduationCap />
+              <div>
+                <strong>Qualification</strong>
+                <span>B.Com., LL.B.</span>
+              </div>
+            </div>
+
+            <div className="about-fact-item">
+              <Scale />
+              <div>
+                <strong>Experience</strong>
+                <span>25+ Years in Legal Practice</span>
+              </div>
+            </div>
+
+            <div className="about-fact-item">
+              <ShieldCheck />
+              <div>
+                <strong>Professional Focus</strong>
+                <span>Responsible Legal Guidance</span>
+              </div>
+            </div>
           </div>
 
         </div>
-
       </section>
 
+      {/* LEGAL EXPERTISE */}
+      <section className="about-expertise section-ivory">
+        <div className="about-section-heading">
+          <span className="about-section-eyebrow">
+            HOW WE CAN HELP
+          </span>
 
-      {/* =====================================================
-          CLOSING
-      ===================================================== */}
+          <h2>Our Legal Expertise</h2>
 
-      <section className="about-closing">
-
-        <div className="container about-closing-inner">
-
-          <div className="about-kicker dark">
+          <div className="about-title-rule centered">
             <span />
-            <p>Professional Profile</p>
+            <i />
             <span />
           </div>
-
-          <h2>
-            Adv. SHOBHA.H.K
-          </h2>
 
           <p>
-            Designation: Advocate · Firm: NEEM LEGAL ·
-            Place of Practice: Bengaluru, Karnataka
+            Professional assistance across a range of legal matters.
           </p>
+        </div>
 
-          <Link
-            to="/contact"
-            className="about-closing-button"
-          >
-            <span>Contact the Office</span>
-            <b>↗</b>
-          </Link>
+        <div className="about-expertise-grid">
+          {legalServices.map((service, index) => {
+            const Icon = service.icon;
 
-          <div className="about-closing-bottom">
+            return (
+              <motion.div
+                className="about-expertise-item"
+                key={service.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.07 }}
+              >
+                <div className="about-expertise-icon">
+                  <Icon size={30} strokeWidth={1.5} />
+                </div>
 
-            <span>ADV. SHOBHA.H.K</span>
+                <h3>{service.title}</h3>
 
-            <i />
+                <Link
+                  to="/practice-areas"
+                  aria-label={`Explore ${service.title}`}
+                >
+                  <ArrowRight size={17} />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
 
-            <span>BENGALURU, KARNATAKA</span>
+      {/* MISSION AND APPROACH */}
+      <section className="about-mission section-ivory">
+        <div className="about-mission-container">
 
-            <i />
+          <div className="about-mission-copy">
+            <span className="about-section-eyebrow">
+              OUR PURPOSE
+            </span>
 
-            <span>NEEM LEGAL</span>
+            <h2>Our Mission & Approach</h2>
 
+            <p>
+              To provide sincere, practical and effective legal
+              assistance, with a focus on helping clients understand
+              their legal options and protecting their rights and interests.
+            </p>
+
+            <p>
+              We believe that professional guidance should be
+              accessible, clear and grounded in integrity,
+              confidentiality and responsibility.
+            </p>
+          </div>
+
+          <div className="about-values-list">
+            {values.map((value, index) => {
+              const Icon = value.icon;
+
+              return (
+                <motion.div
+                  className="about-value-item"
+                  key={value.title}
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                >
+                  <div className="about-value-icon">
+                    <Icon size={27} strokeWidth={1.5} />
+                  </div>
+
+                  <div>
+                    <h3>{value.title}</h3>
+                    <p>{value.description}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
         </div>
+      </section>
 
+      {/* OFFICE GALLERY */}
+      <section className="about-gallery section-ivory">
+        <div className="about-section-heading">
+          <span className="about-section-eyebrow">
+            A LOOK INSIDE
+          </span>
+
+          <h2>Our Office & Recognition</h2>
+
+          <div className="about-title-rule centered">
+            <span />
+            <i />
+            <span />
+          </div>
+
+          <p>
+            A glimpse into our professional workspace and recognitions.
+          </p>
+        </div>
+
+        <div className="about-gallery-grid">
+          {galleryImages.map((image, index) => (
+            <motion.figure
+              className="about-gallery-card"
+              key={image.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: index * 0.12 }}
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                loading="lazy"
+              />
+
+              <figcaption>
+                <span>{image.title}</span>
+                <ArrowRight size={18} />
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      </section>
+
+      {/* CONSULTATION CTA */}
+      <section className="about-consultation">
+        <div className="about-consultation-bg" />
+
+        <div className="about-consultation-overlay" />
+
+        <div className="about-consultation-content">
+          <span className="about-consultation-eyebrow">
+            PROFESSIONAL LEGAL GUIDANCE
+          </span>
+
+          <h2>Let Us Discuss Your Legal Concerns</h2>
+
+          <p>
+            Connect with NEEM LEGAL for professional guidance
+            and assistance with your legal matter.
+          </p>
+
+          <Link to="/contact" className="about-consultation-button">
+            <Phone size={17} />
+            Book a Consultation
+            <ArrowRight size={17} />
+          </Link>
+        </div>
       </section>
 
     </main>
   );
-}
+};
+
+export default About;
