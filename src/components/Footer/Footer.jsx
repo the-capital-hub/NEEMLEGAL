@@ -1,6 +1,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+
 import {
   Scale,
   MapPin,
@@ -10,26 +12,87 @@ import {
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
+
 import "./Footer.css";
+
+// ========================================
+// NAVIGATION LINKS
+// ========================================
 
 const navigationLinks = [
   { label: "Home", href: "/" },
   { label: "About Neem Legal", href: "/about" },
   { label: "Practice Areas", href: "/practice-areas" },
   { label: "Working Process", href: "/#working-process" },
-  { label: "Contact & Consultation", href: "/#contact" },
+  { label: "Contact & Consultation", href: "/contact" },
 ];
 
+// ========================================
+// ALL 14 SERVICES
+// ========================================
+
 const practiceLinks = [
-  "Civil & Criminal Litigation",
-  "Property Law & Disputes",
-  "Family & Matrimonial Matters",
-  "Divorce & Family Counselling",
-  "Legal Documentation",
-  "Consumer Protection",
-  "Corporate Agreements",
-  "Mediation & Conciliation",
+  {
+    label: "Civil & Criminal Litigation",
+    href: "/services/civil-criminal-litigation",
+  },
+  {
+    label: "Property Law & Disputes",
+    href: "/services/property-law-disputes",
+  },
+  {
+    label: "Family Disputes & Counselling",
+    href: "/services/family-disputes-counselling",
+  },
+  {
+    label: "Divorce & Matrimonial Matters",
+    href: "/services/divorce-matrimonial-matters",
+  },
+  {
+    label: "Property Verification & Legal Opinions",
+    href: "/services/property-verification-legal-opinions",
+  },
+  {
+    label: "Consumer Disputes & Protection",
+    href: "/services/consumer-disputes-protection",
+  },
+  {
+    label: "Legal Document Drafting & Vetting",
+    href: "/services/legal-document-drafting-vetting",
+  },
+  {
+    label: "Sale Deed Registration",
+    href: "/services/sale-deed-registration",
+  },
+  {
+    label: "Gift & Trust Deed Registration",
+    href: "/services/gift-trust-deed-registration",
+  },
+  {
+    label: "General Power of Attorney",
+    href: "/services/general-power-of-attorney",
+  },
+  {
+    label: "Partition Deeds & Property Agreements",
+    href: "/services/partition-deeds-property-agreements",
+  },
+  {
+    label: "Corporate Agreements & Documentation",
+    href: "/services/corporate-agreements-documentation",
+  },
+  {
+    label: "Company & Entity Incorporation",
+    href: "/services/company-entity-incorporation",
+  },
+  {
+    label: "Mediation & Conciliation Services",
+    href: "/services/mediation-conciliation-services",
+  },
 ];
+
+// ========================================
+// CONTACT INFORMATION
+// ========================================
 
 const contactItems = [
   {
@@ -37,7 +100,8 @@ const contactItems = [
     title: "Office Address",
     value:
       "No. 24, A.S.V.N.V. Bhavan, Mezzanine Floor, K.G. Road, Bengaluru, Karnataka 560009",
-    href: "https://www.google.com/maps/search/?api=1&query=No.+24+A.S.V.N.V.+Bhavan+K.G.+Road+Bengaluru+Karnataka+560009",
+    href:
+      "https://www.google.com/maps/search/?api=1&query=No.+24+A.S.V.N.V.+Bhavan+K.G.+Road+Bengaluru+Karnataka+560009",
     external: true,
   },
   {
@@ -54,6 +118,10 @@ const contactItems = [
   },
 ];
 
+// ========================================
+// FOOTER COMPONENT
+// ========================================
+
 const Footer = () => {
   const year = new Date().getFullYear();
 
@@ -61,6 +129,7 @@ const Footer = () => {
     <footer className="neem-footer" id="site-footer">
 
       {/* BACKGROUND LAYERS */}
+
       <div className="footer-background" aria-hidden="true" />
       <div className="footer-overlay" aria-hidden="true" />
       <div className="footer-top-line" aria-hidden="true" />
@@ -68,6 +137,7 @@ const Footer = () => {
       <div className="footer-container">
 
         {/* TOP BRAND STRIP */}
+
         <motion.div
           className="footer-top-brand"
           initial={{ opacity: 0, y: 15 }}
@@ -91,10 +161,12 @@ const Footer = () => {
           </p>
         </motion.div>
 
-        {/* MAIN CONTENT */}
+        {/* MAIN FOOTER CONTENT */}
+
         <div className="footer-main">
 
           {/* BRAND INTRODUCTION */}
+
           <motion.div
             className="footer-brand-block"
             initial={{ opacity: 0, y: 22 }}
@@ -102,13 +174,14 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <a href="/" className="footer-logo-link">
+            <Link to="/" className="footer-logo-link">
               <img
                 src="/neem-legal-logo.png"
                 alt="NEEM LEGAL"
                 className="footer-logo"
+                loading="lazy"
               />
-            </a>
+            </Link>
 
             <div className="footer-brand-caption">
               <span />
@@ -136,7 +209,8 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* NAVIGATION */}
+          {/* EXPLORE NAVIGATION */}
+
           <motion.div
             className="footer-content-column"
             initial={{ opacity: 0, y: 22 }}
@@ -152,20 +226,21 @@ const Footer = () => {
             <div className="footer-heading-accent" />
 
             <ul className="footer-navigation-list">
-              {navigationLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href}>
+              {navigationLinks.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href}>
                     <ChevronRight size={15} />
-                    <span>{link.label}</span>
-                  </a>
+                    <span>{item.label}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </motion.div>
 
-          {/* PRACTICE AREAS */}
+          {/* ALL 14 SERVICES */}
+
           <motion.div
-            className="footer-content-column"
+            className="footer-content-column footer-services-column"
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -180,17 +255,18 @@ const Footer = () => {
 
             <ul className="footer-navigation-list">
               {practiceLinks.map((item) => (
-                <li key={item}>
-                  <a href="/practice-areas">
+                <li key={item.href}>
+                  <Link to={item.href}>
                     <ChevronRight size={15} />
-                    <span>{item}</span>
-                  </a>
+                    <span>{item.label}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </motion.div>
 
-          {/* CONTACT */}
+          {/* CONTACT INFORMATION */}
+
           <motion.div
             className="footer-content-column footer-contact-block"
             initial={{ opacity: 0, y: 22 }}
@@ -239,9 +315,11 @@ const Footer = () => {
               })}
             </div>
           </motion.div>
+
         </div>
 
         {/* PROFESSIONAL CREDENTIAL STRIP */}
+
         <div className="footer-credential">
           <div className="footer-credential-icon">
             <ShieldCheck size={22} strokeWidth={1.5} />
@@ -261,22 +339,30 @@ const Footer = () => {
         </div>
 
         {/* BOTTOM BAR */}
+
         <div className="footer-bottom">
           <p className="footer-copyright">
             © {year} NEEM LEGAL. All Rights Reserved.
           </p>
 
           <div className="footer-bottom-links">
-            <a href="/privacy-policy">Privacy Policy</a>
+            <Link to="/privacy-policy">
+              Privacy Policy
+            </Link>
+
             <span />
-            <a href="/terms-and-conditions">Terms & Conditions</a>
+
+            <Link to="/terms-and-conditions">
+              Terms & Conditions
+            </Link>
           </div>
 
-          <a href="#site-footer" className="footer-back-top">
+          <Link to="/" className="footer-back-top">
             <span>NEEM LEGAL</span>
             <Scale size={19} />
-          </a>
+          </Link>
         </div>
+
       </div>
     </footer>
   );

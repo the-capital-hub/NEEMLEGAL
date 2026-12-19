@@ -1,7 +1,7 @@
 
 /* =========================================
    NEEM LEGAL
-   LUXURY EDITORIAL FOOTER
+   PREMIUM EDITORIAL FOOTER
 ========================================= */
 
 .neem-footer {
@@ -9,20 +9,21 @@
   isolation: isolate;
   width: 100%;
   overflow: hidden;
-  padding: 0 5% 0;
+  padding: 0 5%;
   background: #071f19;
   color: #f8f5ed;
 }
 
-/* BACKGROUND */
+/* =========================================
+   BACKGROUND
+========================================= */
 
 .footer-background {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background:
-    url("/images/footer-bg.png") center / cover no-repeat;
-  opacity: 0.42;
+  background: url("/images/footer-bg.png") center / cover no-repeat;
+  opacity: 0.22;
   pointer-events: none;
 }
 
@@ -33,14 +34,14 @@
   /* background:
     linear-gradient(
       90deg,
-      rgba(7, 31, 25, 0.96),
-      rgba(7, 31, 25, 0.91) 52%,
-      rgba(7, 31, 25, 0.96)
+      rgba(7, 31, 25, 0.97),
+      rgba(7, 31, 25, 0.94) 50%,
+      rgba(7, 31, 25, 0.98)
     ),
     linear-gradient(
       180deg,
-      rgba(7, 31, 25, 0.2),
-      rgba(7, 31, 25, 0.9)
+      rgba(7, 31, 25, 0.5),
+      rgba(7, 31, 25, 0.98)
     ); */
   pointer-events: none;
 }
@@ -61,7 +62,9 @@
   );
 }
 
-/* CONTAINER */
+/* =========================================
+   CONTAINER
+========================================= */
 
 .footer-container {
   width: 100%;
@@ -69,7 +72,9 @@
   margin: 0 auto;
 }
 
-/* TOP BRAND */
+/* =========================================
+   TOP BRAND STRIP
+========================================= */
 
 .footer-top-brand {
   display: flex;
@@ -85,6 +90,7 @@
   justify-content: center;
   width: 45px;
   height: 45px;
+  flex-shrink: 0;
   border: 1px solid rgba(198, 161, 91, 0.75);
   border-radius: 50%;
   color: #d9b76d;
@@ -122,20 +128,25 @@
   letter-spacing: 0.5px;
 }
 
-/* MAIN GRID */
+/* =========================================
+   MAIN GRID
+========================================= */
 
 .footer-main {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.35fr)
-    minmax(140px, 0.72fr)
-    minmax(185px, 0.95fr)
-    minmax(245px, 1.25fr);
-  gap: clamp(22px, 3vw, 44px);
+    minmax(0, 1.15fr)
+    minmax(135px, 0.72fr)
+    minmax(280px, 1.5fr)
+    minmax(230px, 1.2fr);
+  gap: clamp(22px, 2.5vw, 38px);
   padding: 47px 0 40px;
+  align-items: start;
 }
 
-/* BRAND BLOCK */
+/* =========================================
+   BRAND BLOCK
+========================================= */
 
 .footer-brand-block {
   min-width: 0;
@@ -195,7 +206,9 @@
   line-height: 1.85;
 }
 
-/* EXPERIENCE CARD */
+/* =========================================
+   EXPERIENCE CARD
+========================================= */
 
 .footer-experience-card {
   display: inline-flex;
@@ -242,7 +255,9 @@
   font-size: 12px;
 }
 
-/* COLUMNS */
+/* =========================================
+   CONTENT COLUMNS
+========================================= */
 
 .footer-content-column {
   min-width: 0;
@@ -282,7 +297,9 @@
   );
 }
 
-/* NAVIGATION LINKS */
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
 
 .footer-navigation-list {
   display: flex;
@@ -327,7 +344,34 @@
   transform: translateX(2px);
 }
 
-/* CONTACT CARDS */
+/* =========================================
+   ALL 14 SERVICES
+========================================= */
+
+.footer-services-column {
+  min-width: 0;
+}
+
+.footer-services-column .footer-navigation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 15px;
+  row-gap: 13px;
+}
+
+.footer-services-column .footer-navigation-list li {
+  min-width: 0;
+}
+
+.footer-services-column .footer-navigation-list a {
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CONTACT CARDS
+========================================= */
 
 .footer-contact-list {
   display: flex;
@@ -396,7 +440,9 @@
   color: #d9b76d;
 }
 
-/* CREDENTIAL STRIP */
+/* =========================================
+   PROFESSIONAL CREDENTIAL STRIP
+========================================= */
 
 .footer-credential {
   display: flex;
@@ -457,7 +503,9 @@
   font-style: italic;
 }
 
-/* BOTTOM BAR */
+/* =========================================
+   BOTTOM BAR
+========================================= */
 
 .footer-bottom {
   display: grid;
@@ -518,12 +566,17 @@
   color: #fffaf0;
 }
 
-/* TABLET */
+/* =========================================
+   LARGE TABLET
+========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .footer-main {
-    grid-template-columns: 1.2fr 0.8fr 1fr;
-    gap: 35px 28px;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(130px, 0.75fr)
+      minmax(260px, 1.4fr);
+    gap: 35px 25px;
   }
 
   .footer-brand-block {
@@ -553,7 +606,58 @@
   }
 }
 
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns:
+      minmax(0, 0.8fr)
+      minmax(0, 1.2fr);
+    gap: 38px 30px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 0 0 25px;
+    border-right: none;
+    border-bottom: 1px solid rgba(198, 161, 91, 0.38);
+  }
+
+  .footer-services-column {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .footer-contact-block {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contact-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-back-top {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE TABLET
+========================================= */
+
 @media (max-width: 760px) {
+  .neem-footer {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
   .footer-top-brand {
     min-height: 82px;
   }
@@ -577,12 +681,37 @@
     border-bottom: 1px solid rgba(198, 161, 91, 0.38);
   }
 
+  .footer-services-column {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
   .footer-contact-block {
-    grid-column: auto;
+    grid-column: 1 / -1;
+  }
+
+  .footer-services-column .footer-navigation-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 25px;
+    row-gap: 14px;
   }
 
   .footer-contact-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-contact-card {
+    grid-template-columns: 37px minmax(0, 1fr);
+  }
+
+  .footer-contact-symbol {
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer-contact-open {
+    display: none;
   }
 
   .footer-credential {
@@ -598,13 +727,11 @@
   .footer-bottom {
     grid-template-columns: 1fr 1fr;
   }
-
-  .footer-back-top {
-    display: none;
-  }
 }
 
-/* MOBILE */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 520px) {
   .neem-footer {
@@ -657,6 +784,21 @@
     font-size: 21px;
   }
 
+  .footer-services-column {
+    grid-column: auto;
+  }
+
+  .footer-services-column .footer-navigation-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 13px;
+    row-gap: 13px;
+  }
+
+  .footer-services-column .footer-navigation-list a {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
   .footer-navigation-list {
     gap: 12px;
   }
@@ -666,6 +808,7 @@
   }
 
   .footer-contact-list {
+    display: flex;
     gap: 11px;
   }
 
@@ -713,13 +856,26 @@
   }
 }
 
-/* ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.footer-navigation-list a:focus-visible,
+.footer-contact-card:focus-visible,
+.footer-bottom-links a:focus-visible,
+.footer-back-top:focus-visible,
+.footer-logo-link:focus-visible {
+  outline: 2px solid #e5c67e;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .footer-navigation-list a,
   .footer-navigation-list a svg,
   .footer-contact-card,
-  .footer-back-top {
+  .footer-back-top,
+  .footer-bottom-links a {
     transition: none;
   }
 }
