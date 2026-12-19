@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   min-height: 350px;
-  padding: 48px 0;
+  padding: 88px 0;
   overflow: hidden;
   background: var(--pa-forest);
   color: white;
@@ -53,7 +53,7 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url("/images/practice-hero-bg.png")
+  background: url("/images/attorney-hero-bg.png")
     center 52% / cover no-repeat;
 }
 
@@ -654,7 +654,7 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url("/images/practice-cta-bg.png")
+  background: url("/images/attorney-cta-bg.png")
     center / cover no-repeat;
 }
 
@@ -807,7 +807,7 @@
 
   .pa-hero {
     min-height: 325px;
-    padding: 42px 0;
+    padding: 72px 0;
   }
 
   .pa-hero-decoration {

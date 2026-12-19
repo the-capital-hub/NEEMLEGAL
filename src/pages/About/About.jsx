@@ -85,10 +85,7 @@ const About = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="about-eyebrow">
-              <i />
-              ABOUT NEEM LEGAL
-            </span>
+            
 
             <h1>
               A Trusted Legal Practice

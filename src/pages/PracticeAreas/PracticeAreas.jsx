@@ -294,10 +294,7 @@ const PracticeAreas = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <span className="pa-eyebrow">
-              <i />
-              OUR LEGAL EXPERTISE
-            </span>
+            
 
             <h1>
               Areas of Legal

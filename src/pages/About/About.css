@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
   min-height: 330px;
-  padding: 65px 7%;
+  padding: 85px 7%;
   overflow: hidden;
   background: #071f19;
   color: #fffaf0;
@@ -42,7 +42,7 @@
   z-index: -2;
   inset: 0;
   background:
-    url("/images/about-hero-bg.webp") center 48% / cover no-repeat;
+    url("/images/attorney-hero-bg.png") center 48% / cover no-repeat;
   transform: scale(1.02);
 }
 
@@ -728,7 +728,7 @@
   z-index: -2;
   inset: 0;
   background:
-    url("/images/about-cta-bg.webp") center / cover no-repeat;
+    url("/images/attorney-cta-bg.png") center / cover no-repeat;
 }
 
 .about-consultation-overlay {
@@ -806,7 +806,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 17px;
     height: auto;
-    padding: 22px 0 0;
+    padding: 42px 0 0;
     border-top: 1px solid rgba(198, 161, 91, 0.5);
     border-left: none;
   }
@@ -823,7 +823,7 @@
 @media (max-width: 760px) {
   .about-hero {
     min-height: 320px;
-    padding: 55px 6%;
+    padding: 65px 6%;
   }
 
   .about-story-container {
@@ -893,7 +893,7 @@
 @media (max-width: 520px) {
   .about-hero {
     min-height: 330px;
-    padding: 48px 19px;
+    padding: 68px 19px;
   }
 
   .about-hero-overlay {

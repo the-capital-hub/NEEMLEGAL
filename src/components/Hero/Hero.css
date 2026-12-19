@@ -8,7 +8,7 @@
   isolation: isolate;
   width: 100%;
   min-height: 0;
-  padding-top: 40px;
+  padding-top: 70px;
   color: #ffffff;
   background: #041b14;
   overflow: hidden;
@@ -411,7 +411,7 @@
 
 @media (max-width: 768px) {
   .neem-hero {
-    padding-top: 25px;
+    padding-top: 45px;
   }
 
   .neem-hero-container {
@@ -525,4 +525,242 @@
   .neem-hero-visual {
     height: 420px;
   }
+}
+
+/* =========================================
+   NEEM LEGAL HERO
+   PREMIUM FOREST & CHAMPAGNE THEME
+========================================= */
+
+.neem-hero {
+  --hero-forest: #071f19;
+  --hero-green: #10392d;
+  --hero-emerald: #174638;
+  --hero-gold: #d8bd83;
+  --hero-gold-light: #ead9b5;
+  --hero-ivory: #f8f5ed;
+  --hero-white: #fffdf8;
+
+  
+  color: var(--hero-white);
+}
+
+/* BACKGROUND IMAGE */
+
+
+/* MAIN HEADING */
+
+.neem-hero-content h1 {
+  color: var(--hero-white);
+}
+
+.neem-hero-content h1 em {
+  color: var(--hero-gold);
+}
+
+.neem-hero-description {
+  color: rgba(248, 245, 237, 0.86);
+}
+
+.neem-hero-description strong {
+  color: var(--hero-gold-light);
+}
+
+/* ADVOCATE DETAILS */
+
+.neem-hero-advocate-line {
+  background: var(--hero-gold);
+}
+
+.neem-hero-advocate h2 {
+  color: var(--hero-gold-light);
+}
+
+.neem-hero-advocate p {
+  color: rgba(248, 245, 237, 0.82);
+}
+
+/* PRIMARY BUTTON */
+
+.neem-hero-btn {
+  border-radius: 8px;
+  border-color: var(--hero-gold);
+  text-decoration: none;
+}
+
+.neem-hero-btn-primary {
+  color: #10271e;
+  background: linear-gradient(
+    135deg,
+    #ead9b5,
+    #d8bd83
+  );
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.16);
+}
+
+.neem-hero-btn-primary:hover {
+  color: var(--hero-white);
+  background: var(--hero-emerald);
+  border-color: var(--hero-gold-light);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+/* SECONDARY BUTTON */
+
+.neem-hero-btn-outline {
+  color: var(--hero-ivory);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(216, 189, 131, 0.75);
+}
+
+.neem-hero-btn-outline:hover {
+  color: var(--hero-forest);
+  background: var(--hero-gold);
+  border-color: var(--hero-gold);
+}
+
+/* TRUST NOTE */
+
+.neem-hero-trust {
+  color: var(--hero-ivory);
+}
+
+.neem-hero-trust svg {
+  color: var(--hero-gold);
+}
+
+/* PORTRAIT FRAME */
+
+.neem-portrait-frame {
+  border-color: var(--hero-gold);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow:
+    0 0 0 8px rgba(216, 189, 131, 0.045),
+    0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.neem-portrait-frame::after {
+  border-color: rgba(234, 217, 181, 0.65);
+}
+
+.neem-portrait-image-wrap {
+  background: var(--hero-green);
+}
+
+.neem-portrait-image {
+  object-position: center top;
+}
+
+/* EXPERIENCE CARD */
+
+.neem-experience-card {
+  border: 1px solid rgba(216, 189, 131, 0.9);
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #f0e5ce
+  );
+  color: var(--hero-forest);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.28);
+}
+
+.neem-experience-icon {
+  color: #a78346;
+}
+
+.neem-experience-card strong {
+  color: var(--hero-forest);
+}
+
+.neem-experience-card span {
+  color: #586057;
+}
+
+/* PORTRAIT CAPTION */
+
+.neem-portrait-caption {
+  color: var(--hero-gold-light);
+}
+
+.neem-portrait-caption span {
+  background: var(--hero-gold);
+}
+
+/* BOTTOM HIGHLIGHTS */
+
+.neem-hero-highlights {
+  border-top: 1px solid rgba(216, 189, 131, 0.35);
+  background: linear-gradient(
+    90deg,
+    rgba(4, 24, 19, 0.96),
+    rgba(13, 49, 37, 0.96),
+    rgba(4, 24, 19, 0.96)
+  );
+}
+
+.neem-highlights-container {
+  padding-top: 27px;
+  padding-bottom: 27px;
+}
+
+.neem-highlight-icon {
+  color: var(--hero-gold);
+  border-color: rgba(216, 189, 131, 0.72);
+  background: rgba(216, 189, 131, 0.055);
+}
+
+.neem-highlight-text h3 {
+  color: var(--hero-gold-light);
+}
+
+.neem-highlight-text p {
+  color: rgba(248, 245, 237, 0.82);
+}
+
+/* RESPONSIVE REFINEMENTS */
+
+@media (max-width: 1050px) {
+  .neem-hero-background {
+    opacity: 0.32;
+  }
+
+  .neem-experience-card {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .neem-hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 31, 25, 0.94),
+        rgba(7, 31, 25, 0.97)
+      );
+  }
+
+  .neem-hero-background {
+    opacity: 0.25;
+  }
+
+  .neem-hero-highlights {
+    background: #061b15;
+  }
+}
+
+@media (max-width: 480px) {
+  .neem-experience-card span {
+    font-size: 12px;
+  }
+
+  .neem-portrait-caption {
+    font-size: 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.neem-hero-btn:focus-visible {
+  outline: 2px solid var(--hero-gold-light);
+  outline-offset: 4px;
 }

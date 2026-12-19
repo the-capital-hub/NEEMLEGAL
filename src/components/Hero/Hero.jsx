@@ -47,9 +47,7 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <div className="neem-hero-eyebrow">
-            <span />
-            NEEM LEGAL
-            <span />
+            
           </div>
 
           <h1>

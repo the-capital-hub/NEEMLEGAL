@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   min-height: 275px;
-  padding: 38px 0;
+  padding: 88px 0;
   overflow: hidden;
   background: var(--faq-forest);
   color: white;
@@ -655,7 +655,7 @@
 
   .faq-hero {
     min-height: 255px;
-    padding: 34px 0;
+    padding: 74px 0;
   }
 
   .faq-hero-decoration {

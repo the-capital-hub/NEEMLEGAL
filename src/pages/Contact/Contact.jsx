@@ -137,10 +137,6 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <span className="contact-eyebrow">
-              <i />
-              CONTACT US
-            </span>
 
             <h1>
               Get in <em>Touch</em>

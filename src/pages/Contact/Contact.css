@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   min-height: 270px;
-  padding: 56px 0;
+  padding: 76px 0;
   overflow: hidden;
   background: var(--ct-forest);
   color: white;
@@ -50,7 +50,7 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: url("/images/attorney-cta-bg.png")
+  background: url("/images/attorney-hero-bg.png")
     center 53% / cover no-repeat;
 }
 
@@ -725,7 +725,7 @@
 
   .contact-hero {
     min-height: 255px;
-    padding: 34px 0;
+    padding: 74px 0;
   }
 
   .contact-hero-symbol {

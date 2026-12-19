@@ -88,10 +88,7 @@ const FAQ = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <span className="faq-eyebrow">
-              <i />
-              FREQUENTLY ASKED QUESTIONS
-            </span>
+            
 
             <h1>FAQs</h1>
 

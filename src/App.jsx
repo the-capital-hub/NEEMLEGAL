@@ -2,13 +2,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
-import LegalAtmosphere from "./components/LegalAtmosphere/LegalAtmosphere";
+// import LegalAtmosphere from "./components/LegalAtmosphere/LegalAtmosphere";
 import Home from "./pages/Home/Home";
 import About from "./pages/About/About";
 import PracticeAreas from "./pages/PracticeAreas/PracticeAreas";
 
 import Attorneys from "./pages/Attorneys/Attorneys";
-import AttorneyProfile from "./pages/AttorneyProfile/AttorneyProfile";
+// import AttorneyProfile from "./pages/AttorneyProfile/AttorneyProfile";
 import FAQ from "./pages/FAQ/FAQ";
 import Contact from "./pages/Contact/Contact";
 import Consultation from "./pages/Consultation/Consultation";
@@ -22,14 +22,14 @@ export default function App() {
       <ScrollProgress />
       <Navbar />
       <ScrollToTop />
-      <LegalAtmosphere />
+      {/* <LegalAtmosphere /> */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/practice-areas" element={<PracticeAreas />} />
       
         <Route path="/attorneys" element={<Attorneys />} />
-        <Route path="/attorneys/:id" element={<AttorneyProfile />} />
+        {/* <Route path="/attorneys/:id" element={<AttorneyProfile />} /> */}
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/consultation" element={<Consultation />} />

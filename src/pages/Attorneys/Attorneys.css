@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   min-height: 290px;
-  padding: 40px 0;
+  padding: 70px 0;
   overflow: hidden;
   background: var(--at-forest);
   color: white;
@@ -892,7 +892,7 @@
 
   .attorney-hero {
     min-height: 290px;
-    padding: 36px 0;
+    padding: 56px 0;
   }
 
   .attorney-hero h1 {
