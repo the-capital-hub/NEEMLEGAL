@@ -22,7 +22,9 @@
   font-family: var(--font-body, "Inter", sans-serif);
 }
 
-.neem-practice-page * {
+.neem-practice-page *,
+.neem-practice-page *::before,
+.neem-practice-page *::after {
   box-sizing: border-box;
 }
 
@@ -92,6 +94,7 @@
 .pa-eyebrow i {
   width: 30px;
   height: 2px;
+  flex-shrink: 0;
   background: var(--pa-gold);
 }
 
@@ -140,7 +143,7 @@
   border-radius: 30px;
   background: linear-gradient(135deg, #e9c36f, #c99a42);
   color: var(--pa-forest);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   text-decoration: none;
   transition: 0.3s ease;
@@ -157,10 +160,11 @@
   align-items: center;
   gap: 8px;
   color: rgba(255, 253, 248, 0.9);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .pa-location svg {
+  flex-shrink: 0;
   color: var(--pa-gold-light);
 }
 
@@ -179,7 +183,7 @@
 ========================================= */
 
 .pa-introduction {
-  padding: 27px 0;
+  padding: 30px 0;
   background: #f5efe2;
   border-bottom: 1px solid rgba(198, 161, 91, 0.25);
 }
@@ -193,9 +197,9 @@
 
 .pa-label {
   display: block;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   color: #a4772e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
@@ -219,7 +223,7 @@
   padding-left: 24px;
   border-left: 1px solid var(--pa-gold);
   color: #50594f;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.75;
 }
 
@@ -228,7 +232,7 @@
 ========================================= */
 
 .pa-section-heading {
-  margin: 0 auto 26px;
+  margin: 0 auto 27px;
   text-align: center;
 }
 
@@ -237,7 +241,7 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   color: #a97928;
 }
 
@@ -257,9 +261,9 @@
 }
 
 .pa-section-heading > p {
-  margin: 7px 0 0;
+  margin: 8px 0 0;
   color: #62695f;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -268,7 +272,7 @@
 ========================================= */
 
 .pa-services {
-  padding: 28px 0 30px;
+  padding: 35px 0 40px;
   background:
     radial-gradient(
       ellipse at center top,
@@ -281,7 +285,8 @@
 .pa-service-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  gap: 17px;
+  align-items: stretch;
 }
 
 .pa-service-card {
@@ -289,11 +294,12 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 230px;
-  padding: 15px 17px 13px;
-  border: 1px solid rgba(198, 161, 91, 0.38);
-  border-radius: 11px;
-  background: rgba(255, 253, 248, 0.55);
+  min-height: 255px;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(198, 161, 91, 0.42);
+  border-radius: 13px;
+  background: rgba(255, 253, 248, 0.72);
+  box-shadow: 0 4px 14px rgba(7, 31, 25, 0.025);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -302,26 +308,28 @@
 }
 
 .pa-service-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--pa-gold);
   background: var(--pa-white);
-  box-shadow: 0 12px 26px rgba(7, 31, 25, 0.07);
+  box-shadow: 0 12px 26px rgba(7, 31, 25, 0.08);
 }
 
 .pa-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 9px;
+  gap: 12px;
+  margin-bottom: 13px;
 }
 
 .pa-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 49px;
-  height: 49px;
-  border-radius: 9px;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 10px;
   background: var(--pa-green);
   color: #e9c36f;
   transition: 0.3s ease;
@@ -333,7 +341,7 @@
 }
 
 .pa-card-number {
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 7px;
   background: #f0d69f;
   color: #342810;
@@ -342,26 +350,27 @@
 }
 
 .pa-service-card h3 {
-  margin: 0 0 7px;
+  margin: 0 0 9px;
   color: var(--pa-forest);
   font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
 }
 
 .pa-card-description {
-  margin: 0 0 10px;
+  margin: 0 0 13px;
   color: #4f574e;
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.65;
 }
 
 .pa-card-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 0;
+  gap: 8px;
+  margin: 0 0 15px;
   padding: 0;
   list-style: none;
 }
@@ -369,18 +378,18 @@
 .pa-card-list li {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
   color: #51594f;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .pa-check {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   margin-top: 1px;
   flex-shrink: 0;
   border-radius: 50%;
@@ -396,7 +405,7 @@
   margin-top: auto;
   padding-top: 12px;
   color: #945b17;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   text-decoration: none;
   transition: gap 0.25s ease;
@@ -406,12 +415,19 @@
   gap: 13px;
 }
 
+.pa-card-link:focus-visible,
+.pa-gold-button:focus-visible,
+.pa-call-link:focus-visible {
+  outline: 2px solid var(--pa-gold);
+  outline-offset: 4px;
+}
+
 /* =========================================
    OUR APPROACH
 ========================================= */
 
 .pa-approach {
-  padding: 19px 0;
+  padding: 28px 0;
   background: var(--pa-forest);
   color: white;
 }
@@ -426,7 +442,7 @@
 .pa-approach-image {
   position: relative;
   min-width: 0;
-  height: 205px;
+  height: 230px;
   overflow: hidden;
   border: 2px solid var(--pa-gold);
   border-radius: 13px;
@@ -460,7 +476,7 @@
 
 .pa-image-label span {
   color: var(--pa-gold-light);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
@@ -469,7 +485,7 @@
   margin: 4px 0 0;
   color: white;
   font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .pa-approach-main {
@@ -482,7 +498,7 @@
   gap: 10px;
   margin-bottom: 12px;
   color: var(--pa-gold-light);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.7px;
 }
@@ -494,7 +510,7 @@
 }
 
 .pa-approach-main h2 {
-  margin: 0 0 11px;
+  margin: 0 0 12px;
   color: var(--pa-white);
   font-family: var(--font-heading, "Playfair Display", serif);
   font-size: clamp(26px, 2.5vw, 34px);
@@ -510,14 +526,14 @@
 .pa-approach-description {
   margin: 0;
   color: rgba(255, 253, 248, 0.83);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 
 .pa-approach-steps {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 15px;
   padding-left: 26px;
   border-left: 1px solid rgba(198, 161, 91, 0.7);
 }
@@ -539,17 +555,18 @@
 }
 
 .pa-approach-step h3 {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   color: white;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .pa-approach-step p {
   margin: 0;
   color: rgba(255, 253, 248, 0.75);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 /* =========================================
@@ -557,12 +574,12 @@
 ========================================= */
 
 .pa-clients {
-  padding: 26px 0 28px;
+  padding: 32px 0 35px;
   background: var(--pa-ivory);
 }
 
 .pa-client-heading {
-  margin-bottom: 17px;
+  margin-bottom: 20px;
 }
 
 .pa-client-heading h2 {
@@ -572,7 +589,7 @@
 .pa-client-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 15px;
 }
 
 .pa-client-card {
@@ -580,11 +597,11 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  min-height: 125px;
-  padding: 14px 13px;
+  min-height: 145px;
+  padding: 17px 14px;
   border: 1px solid rgba(198, 161, 91, 0.4);
-  border-radius: 10px;
-  background: rgba(255, 253, 248, 0.6);
+  border-radius: 11px;
+  background: rgba(255, 253, 248, 0.72);
   text-align: center;
   transition: 0.3s ease;
 }
@@ -597,15 +614,15 @@
 }
 
 .pa-client-card > svg {
-  margin-bottom: 7px;
+  margin-bottom: 9px;
   color: #a97625;
 }
 
 .pa-client-card h3 {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
   color: var(--pa-forest);
   font-family: var(--font-heading, "Playfair Display", serif);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -613,8 +630,8 @@
   max-width: 230px;
   margin: 0;
   color: #62695f;
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 /* =========================================
@@ -627,7 +644,7 @@
   display: flex;
   align-items: center;
   min-height: 260px;
-  padding: 38px 0;
+  padding: 40px 0;
   overflow: hidden;
   background: var(--pa-forest);
   color: white;
@@ -665,7 +682,7 @@
 
 .pa-consultation-label {
   color: var(--pa-gold-light);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.8px;
 }
@@ -680,6 +697,7 @@
 }
 
 .pa-consultation-copy h2 em {
+  display: block;
   color: #e8bd5b;
   font-weight: 500;
 }
@@ -687,7 +705,7 @@
 .pa-consultation-copy > p {
   margin: 0;
   color: rgba(255, 253, 248, 0.84);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -697,7 +715,7 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 23px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .pa-call-link {
@@ -705,7 +723,7 @@
   align-items: center;
   gap: 9px;
   color: white;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -715,12 +733,40 @@
 }
 
 /* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1250px) {
+  .pa-container {
+    width: calc(100% - 48px);
+  }
+
+  .pa-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .pa-service-card {
+    min-height: 250px;
+  }
+
+  .pa-approach-inner {
+    gap: 22px;
+  }
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
+  .pa-container {
+    width: calc(100% - 40px);
+  }
+
   .pa-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
 
   .pa-approach-inner {
@@ -736,9 +782,17 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 19px 0 0;
+    padding: 20px 0 0;
     border-left: 0;
     border-top: 1px solid rgba(198, 161, 91, 0.7);
+  }
+
+  .pa-client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pa-introduction-inner {
+    gap: 25px;
   }
 }
 
@@ -769,7 +823,7 @@
   }
 
   .pa-hero-content > p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .pa-introduction {
@@ -786,7 +840,7 @@
   }
 
   .pa-services {
-    padding: 36px 0;
+    padding: 34px 0;
   }
 
   .pa-approach-inner {
@@ -816,6 +870,10 @@
 ========================================= */
 
 @media (max-width: 480px) {
+  .pa-container {
+    width: calc(100% - 28px);
+  }
+
   .pa-hero {
     min-height: 330px;
   }
@@ -840,12 +898,12 @@
 
   .pa-service-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 13px;
   }
 
   .pa-service-card {
     min-height: 0;
-    padding: 17px;
+    padding: 18px;
   }
 
   .pa-service-card h3 {
@@ -853,7 +911,7 @@
   }
 
   .pa-approach {
-    padding: 23px 0;
+    padding: 25px 0;
   }
 
   .pa-approach-image {
@@ -874,7 +932,7 @@
   }
 
   .pa-client-card {
-    min-height: 130px;
+    min-height: 140px;
     padding: 14px 9px;
   }
 
@@ -896,7 +954,9 @@
   }
 }
 
-/* ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .neem-practice-page *,
@@ -904,5 +964,190 @@
   .neem-practice-page *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   NEEM LEGAL
+   UPDATED 14 SERVICES GRID
+========================================= */
+
+.pa-services {
+  padding: 38px 0 45px;
+}
+
+.pa-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.pa-service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 310px;
+  padding: 20px 19px 17px;
+  border: 1px solid rgba(198, 161, 91, 0.42);
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 5px 18px rgba(7, 31, 25, 0.045);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pa-service-card:hover {
+  transform: translateY(-5px);
+  border-color: #c6a15b;
+  box-shadow: 0 14px 30px rgba(7, 31, 25, 0.09);
+}
+
+.pa-card-header {
+  margin-bottom: 15px;
+}
+
+.pa-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+}
+
+.pa-card-number {
+  font-size: 13px;
+}
+
+.pa-service-card h3 {
+  min-height: 49px;
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.pa-card-description {
+  margin-bottom: 15px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.pa-card-list {
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.pa-card-list li {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pa-check {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.pa-card-link {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(198, 161, 91, 0.25);
+  font-size: 13px;
+}
+
+/* LAPTOP */
+
+@media (max-width: 1250px) {
+  .pa-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pa-service-card {
+    min-height: 300px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .pa-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .pa-service-card {
+    min-height: 290px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .pa-services {
+    padding: 30px 0 35px;
+  }
+
+  .pa-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pa-service-card {
+    min-height: 0;
+    padding: 16px 14px;
+  }
+
+  .pa-service-card h3 {
+    min-height: 0;
+    font-size: 17px;
+  }
+
+  .pa-card-description,
+  .pa-card-list li {
+    font-size: 12px;
+  }
+
+  .pa-card-header {
+    margin-bottom: 12px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .pa-service-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pa-service-card {
+    padding: 19px;
+  }
+
+  .pa-service-card h3 {
+    font-size: 19px;
+  }
+
+  .pa-card-description,
+  .pa-card-list li {
+    font-size: 13px;
+  }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.pa-service-card:focus-within {
+  outline: 2px solid #c6a15b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-service-card,
+  .pa-card-icon,
+  .pa-card-link {
+    transition: none !important;
   }
 }

@@ -1,10 +1,11 @@
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Scale,
-  Home,
+  House,
   Users,
+  HeartHandshake,
   FileText,
   ShieldCheck,
   Building2,
@@ -20,6 +21,11 @@ import {
   BriefcaseBusiness,
   Landmark,
   Check,
+  FileSearch,
+  ScrollText,
+  KeyRound,
+  FileCheck,
+  Files,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./PracticeAreas.css";
@@ -30,95 +36,181 @@ const services = [
     icon: Scale,
     title: "Civil & Criminal Litigation",
     description:
-      "Legal assistance in civil disputes, criminal matters and related proceedings.",
+      "Professional legal assistance in civil disputes, criminal matters and related court proceedings.",
     items: [
-      "Civil litigation and disputes",
-      "Criminal litigation matters",
-      "Legal representation",
+      "Civil disputes and litigation",
+      "Criminal complaints and proceedings",
+      "Recovery, injunction and declaration matters",
+      "Bail and anticipatory bail matters",
     ],
   },
   {
     number: "02",
-    icon: Home,
+    icon: House,
     title: "Property Law & Disputes",
     description:
-      "Guidance on property transactions, ownership concerns and property disputes.",
+      "Guidance on property ownership, possession, transactions and disputes.",
     items: [
-      "Property disputes and partition",
-      "Document verification",
-      "Sale and gift deed registration",
+      "Property ownership and possession disputes",
+      "Partition and separate possession matters",
+      "Sale and purchase related disputes",
+      "Property agreements and documentation",
     ],
   },
   {
     number: "03",
     icon: Users,
-    title: "Family & Matrimonial Law",
+    title: "Family Disputes & Counselling",
     description:
-      "Professional guidance for family concerns and matrimonial matters.",
+      "Professional guidance for family related concerns and disputes with a practical approach.",
     items: [
-      "Divorce and matrimonial matters",
-      "Family disputes",
-      "Family counselling",
+      "Family disputes and legal guidance",
+      "Family settlements and inheritance matters",
+      "Maintenance related matters",
+      "Family related legal notices",
     ],
   },
   {
     number: "04",
-    icon: FileText,
-    title: "Legal Drafting & Documentation",
+    icon: HeartHandshake,
+    title: "Divorce & Matrimonial Matters",
     description:
-      "Drafting, reviewing and vetting legal documents with attention to detail.",
+      "Legal assistance in matrimonial matters, subject to the circumstances and applicable law.",
     items: [
-      "Legal drafting and vetting",
-      "General Power of Attorney",
-      "Trust and partition deeds",
+      "Divorce proceedings",
+      "Matrimonial disputes",
+      "Maintenance proceedings",
+      "Child custody and guardianship matters",
     ],
   },
   {
     number: "05",
-    icon: ShieldCheck,
-    title: "Consumer Law & Legal Opinions",
+    icon: FileSearch,
+    title: "Property Verification & Legal Opinions",
     description:
-      "Assistance with consumer protection matters, property verification and legal opinions.",
+      "Document focused property examination to help identify ownership concerns and potential legal issues.",
     items: [
-      "Consumer disputes and cases",
-      "Property document verification",
-      "Legal opinions and consultation",
+      "Property title verification",
+      "Sale deed and parent document scrutiny",
+      "Encumbrance and Khata verification",
+      "Legal scrutiny and document based opinions",
     ],
   },
   {
     number: "06",
-    icon: Building2,
-    title: "Corporate & Business Law",
+    icon: ShieldCheck,
+    title: "Consumer Disputes & Protection",
     description:
-      "Legal assistance for businesses, companies and other legal entities.",
+      "Assistance with consumer grievances, service related concerns and applicable legal remedies.",
     items: [
-      "Corporate agreements",
-      "Company incorporation",
-      "Business legal documentation",
+      "Consumer disputes and grievances",
+      "Deficiency in services matters",
+      "Consumer related legal notices",
+      "Guidance on applicable consumer remedies",
     ],
   },
   {
     number: "07",
-    icon: Handshake,
-    title: "Mediation & Conciliation",
+    icon: FileText,
+    title: "Drafting & Vetting of Legal Documents",
     description:
-      "Assistance with appropriate alternative dispute resolution processes.",
+      "Careful drafting, reviewing and vetting of legal documents according to the matter and applicable requirements.",
     items: [
-      "Mediation services",
-      "Conciliation services",
-      "Dispute resolution guidance",
+      "Agreements and contracts",
+      "Affidavits, declarations and undertakings",
+      "Legal notices and replies",
+      "Power of Attorney and other legal documents",
     ],
   },
   {
     number: "08",
-    icon: Gavel,
-    title: "Deeds & Property Registration",
+    icon: ScrollText,
+    title: "Sale Deed Registration",
     description:
-      "Documentation and registration assistance for important legal instruments.",
+      "Assistance with sale deed preparation, document scrutiny and related registration requirements.",
     items: [
-      "Sale and gift deed registration",
-      "Trust deed registration",
-      "Partition deeds and agreements",
+      "Sale deed drafting and review",
+      "Previous title document examination",
+      "Supporting property document scrutiny",
+      "Registration process guidance",
+    ],
+  },
+  {
+    number: "09",
+    icon: FileCheck,
+    title: "Gift & Trust Deed Registration",
+    description:
+      "Documentation and registration related assistance for gift deeds and trust deeds.",
+    items: [
+      "Gift deed drafting and review",
+      "Trust deed drafting assistance",
+      "Supporting document verification",
+      "Registration process guidance",
+    ],
+  },
+  {
+    number: "10",
+    icon: KeyRound,
+    title: "General Power of Attorney",
+    description:
+      "Assistance with preparation and review of General Power of Attorney documents.",
+    items: [
+      "General Power of Attorney drafting",
+      "Special Power of Attorney documentation",
+      "Review of authority and clauses",
+      "Execution and registration guidance",
+    ],
+  },
+  {
+    number: "11",
+    icon: Files,
+    title: "Partition Deeds & Property Agreements",
+    description:
+      "Legal documentation assistance for partition, transfer and other property related arrangements.",
+    items: [
+      "Partition deed drafting and review",
+      "Family property settlement documents",
+      "Release and settlement deeds",
+      "Property agreements and related documents",
+    ],
+  },
+  {
+    number: "12",
+    icon: BriefcaseBusiness,
+    title: "Corporate Agreements & Documentation",
+    description:
+      "Drafting and review assistance for business agreements and commercial legal documentation.",
+    items: [
+      "Corporate and commercial agreements",
+      "Vendor and service agreements",
+      "Employment related documentation",
+      "Non Disclosure Agreements and MoUs",
+    ],
+  },
+  {
+    number: "13",
+    icon: Building2,
+    title: "Company & Entity Incorporation",
+    description:
+      "Documentation and legal assistance relating to company and other business entity incorporation.",
+    items: [
+      "Company incorporation documentation",
+      "Business entity related paperwork",
+      "Partnership documentation",
+      "Legal documentation guidance",
+    ],
+  },
+  {
+    number: "14",
+    icon: Handshake,
+    title: "Mediation & Conciliation Services",
+    description:
+      "Guidance on alternative dispute resolution methods where appropriate and mutually suitable.",
+    items: [
+      "Mediation related assistance",
+      "Conciliation related assistance",
+      "Dispute resolution guidance",
+      "Settlement discussion support",
     ],
   },
 ];
@@ -127,22 +219,26 @@ const approachSteps = [
   {
     icon: MessageCircle,
     title: "Understanding Your Concern",
-    description: "We take time to understand your matter.",
+    description:
+      "We take time to understand your matter and the circumstances involved.",
   },
   {
     icon: ClipboardList,
     title: "Reviewing the Details",
-    description: "Relevant documents and legal aspects are considered.",
+    description:
+      "Relevant documents and applicable legal aspects are carefully considered.",
   },
   {
     icon: BookOpen,
     title: "Explaining Your Options",
-    description: "We provide clear information about available options.",
+    description:
+      "We provide clear information about available legal options and considerations.",
   },
   {
     icon: Handshake,
     title: "Professional Assistance",
-    description: "Guidance and support through the appropriate steps.",
+    description:
+      "Guidance and support through appropriate legal and procedural steps.",
   },
 ];
 
@@ -150,30 +246,43 @@ const clientTypes = [
   {
     icon: UserRound,
     title: "Individuals",
-    description: "Personal legal matters and individual concerns.",
+    description:
+      "Personal legal matters, consumer concerns and individual documentation.",
   },
   {
     icon: Users,
     title: "Families",
-    description: "Family, matrimonial and property related matters.",
+    description:
+      "Family disputes, matrimonial matters and property related concerns.",
   },
   {
     icon: BriefcaseBusiness,
     title: "Businesses",
-    description: "Corporate agreements and business legal matters.",
+    description:
+      "Corporate agreements, company documentation and commercial matters.",
   },
   {
     icon: Landmark,
     title: "Property Owners",
-    description: "Property transactions and ownership concerns.",
+    description:
+      "Property transactions, ownership concerns and document verification.",
   },
 ];
 
 const PracticeAreas = () => {
+  const reduceMotion = useReducedMotion();
+
+  const fadeUp = {
+    initial: reduceMotion ? false : { opacity: 0, y: 22 },
+    whileInView: reduceMotion ? {} : { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.12 },
+  };
+
   return (
     <main className="neem-practice-page">
 
       {/* HERO SECTION */}
+
       <section className="pa-hero">
         <div className="pa-hero-bg" />
         <div className="pa-hero-overlay" />
@@ -181,7 +290,7 @@ const PracticeAreas = () => {
         <div className="pa-container pa-hero-inner">
           <motion.div
             className="pa-hero-content"
-            initial={{ opacity: 0, y: 25 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
@@ -220,30 +329,42 @@ const PracticeAreas = () => {
       </section>
 
       {/* INTRODUCTION */}
+
       <section className="pa-introduction">
         <div className="pa-container pa-introduction-inner">
-          <div className="pa-introduction-title">
+          <motion.div
+            className="pa-introduction-title"
+            {...fadeUp}
+          >
             <span className="pa-label">OUR SERVICES</span>
+
             <h2>
               Professional Guidance
               <br />
               For Every <em>Legal Concern</em>
             </h2>
-          </div>
+          </motion.div>
 
-          <p>
+          <motion.p {...fadeUp}>
             Legal matters require careful consideration and a clear
             understanding of the circumstances. NEEM LEGAL offers
-            professional assistance across different areas of law,
-            with an emphasis on practical guidance and responsible service.
-          </p>
+            professional assistance across civil and criminal
+            litigation, property matters, family disputes, legal
+            documentation, corporate matters, mediation,
+            conciliation and legal counselling.
+          </motion.p>
         </div>
       </section>
 
       {/* PRACTICE AREA CARDS */}
+
       <section className="pa-services">
         <div className="pa-container">
-          <div className="pa-section-heading">
+
+          <motion.div
+            className="pa-section-heading"
+            {...fadeUp}
+          >
             <div className="pa-heading-ornament">
               <span />
               <Scale size={28} />
@@ -254,9 +375,9 @@ const PracticeAreas = () => {
 
             <p>
               Explore the legal services and areas of professional
-              assistance we offer.
+              assistance offered by NEEM LEGAL.
             </p>
-          </div>
+          </motion.div>
 
           <div className="pa-service-grid">
             {services.map((service, index) => {
@@ -266,12 +387,16 @@ const PracticeAreas = () => {
                 <motion.article
                   className="pa-service-card"
                   key={service.number}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, y: 22 }
+                  }
+                  whileInView={
+                    reduceMotion ? {} : { opacity: 1, y: 0 }
+                  }
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.45,
-                    delay: (index % 4) * 0.07,
+                    duration: reduceMotion ? 0 : 0.45,
+                    delay: reduceMotion ? 0 : (index % 4) * 0.07,
                   }}
                 >
                   <div className="pa-card-header">
@@ -296,7 +421,7 @@ const PracticeAreas = () => {
                         <span className="pa-check">
                           <Check size={11} strokeWidth={3} />
                         </span>
-                        {item}
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -313,13 +438,14 @@ const PracticeAreas = () => {
       </section>
 
       {/* OUR APPROACH */}
+
       <section className="pa-approach">
         <div className="pa-container pa-approach-inner">
 
           <motion.div
             className="pa-approach-image"
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -25 }}
+            whileInView={reduceMotion ? {} : { opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -328,6 +454,7 @@ const PracticeAreas = () => {
               alt="NEEM LEGAL office interior"
               loading="lazy"
             />
+
             <div className="pa-image-label">
               <span>NEEM LEGAL</span>
               <p>Our Professional Office</p>
@@ -335,22 +462,24 @@ const PracticeAreas = () => {
           </motion.div>
 
           <div className="pa-approach-main">
-            <span className="pa-approach-label">
-              <i />
-              OUR APPROACH
-            </span>
+            <motion.div {...fadeUp}>
+              <span className="pa-approach-label">
+                <i />
+                OUR APPROACH
+              </span>
 
-            <h2>
-              A Thoughtful Approach
-              <br />
-              To <em>Legal Matters</em>
-            </h2>
+              <h2>
+                A Thoughtful Approach
+                <br />
+                To <em>Legal Matters</em>
+              </h2>
 
-            <p className="pa-approach-description">
-              We take a considered and responsible approach to legal
-              assistance, ensuring clarity, proper documentation
-              and practical guidance.
-            </p>
+              <p className="pa-approach-description">
+                We take a considered and responsible approach to legal
+                assistance, ensuring clarity, proper documentation
+                and practical guidance.
+              </p>
+            </motion.div>
           </div>
 
           <div className="pa-approach-steps">
@@ -361,12 +490,16 @@ const PracticeAreas = () => {
                 <motion.div
                   className="pa-approach-step"
                   key={step.title}
-                  initial={{ opacity: 0, x: 18 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, x: 18 }
+                  }
+                  whileInView={
+                    reduceMotion ? {} : { opacity: 1, x: 0 }
+                  }
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.4,
-                    delay: index * 0.08,
+                    duration: reduceMotion ? 0 : 0.4,
+                    delay: reduceMotion ? 0 : index * 0.08,
                   }}
                 >
                   <div className="pa-approach-step-icon">
@@ -385,14 +518,20 @@ const PracticeAreas = () => {
       </section>
 
       {/* CLIENT TYPES */}
+
       <section className="pa-clients">
         <div className="pa-container">
-          <div className="pa-section-heading pa-client-heading">
+
+          <motion.div
+            className="pa-section-heading pa-client-heading"
+            {...fadeUp}
+          >
             <h2>Who We Work With</h2>
+
             <p>
               Legal assistance for individuals, families and businesses.
             </p>
-          </div>
+          </motion.div>
 
           <div className="pa-client-grid">
             {clientTypes.map((client, index) => {
@@ -402,12 +541,16 @@ const PracticeAreas = () => {
                 <motion.article
                   className="pa-client-card"
                   key={client.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, y: 18 }
+                  }
+                  whileInView={
+                    reduceMotion ? {} : { opacity: 1, y: 0 }
+                  }
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.4,
-                    delay: index * 0.07,
+                    duration: reduceMotion ? 0 : 0.4,
+                    delay: reduceMotion ? 0 : index * 0.07,
                   }}
                 >
                   <Icon size={37} strokeWidth={1.5} />
@@ -421,12 +564,16 @@ const PracticeAreas = () => {
       </section>
 
       {/* CONSULTATION CTA */}
+
       <section className="pa-consultation">
         <div className="pa-consultation-bg" />
         <div className="pa-consultation-overlay" />
 
         <div className="pa-container pa-consultation-inner">
-          <div className="pa-consultation-copy">
+          <motion.div
+            className="pa-consultation-copy"
+            {...fadeUp}
+          >
             <span className="pa-consultation-label">
               LET'S DISCUSS YOUR MATTER
             </span>
@@ -453,7 +600,7 @@ const PracticeAreas = () => {
                 Call 9886112141
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

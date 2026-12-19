@@ -52,7 +52,7 @@ const values = [
 
 const galleryImages = [
   {
-    src: "/images/office-interior.png",
+    src: "/images/office-interior-3.png",
     alt: "NEEM LEGAL office entrance and reception",
     title: "Our Office",
   },
